@@ -1,0 +1,242 @@
+.metricCard {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  cursor: pointer;
+}
+
+.metricCard.expanded {
+  padding: 2.5rem;
+  border-radius: 24px;
+}
+
+.metricCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+}
+
+.metricCard.expanded:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.cardBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: white;
+  border-radius: 20px 20px 0 0;
+}
+
+.metricCard.expanded .cardBackground {
+  height: 5px;
+  border-radius: 24px 24px 0 0;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.metricCard.expanded .cardHeader {
+  margin-bottom: 2rem;
+}
+
+.iconContainer {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  box-shadow: 0 4px 15px rgba(79, 195, 247, 0.3);
+}
+
+.metricCard.expanded .iconContainer {
+  width: 70px;
+  height: 70px;
+  border-radius: 18px;
+}
+
+.icon {
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.metricCard.expanded .icon {
+  font-size: 1.75rem;
+}
+
+.cardTitle {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: #2d3748;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metricCard.expanded .cardTitle {
+  font-size: 1.2rem;
+}
+
+.cardBody {
+  margin-bottom: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.metricCard.expanded .cardBody {
+  margin-bottom: 2rem;
+}
+
+.metricValue {
+  font-size: 2rem;
+  font-weight: 400;
+  color: #2d3748;
+  line-height: 1;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.metricCard.expanded .metricValue {
+  font-size: 3.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.metricTrend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.trendIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+  transition: background 200ms ease, box-shadow 200ms ease, color 200ms ease;
+}
+
+.down {
+  background: linear-gradient(135deg, #e53935, #ef5350); /* red gradient */
+  box-shadow: 0 2px 8px rgba(229, 57, 53, 0.28);
+  color: #ffffff;
+}
+
+.metricCard.expanded .trendIndicator {
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+}
+
+.trendIcon {
+  font-size: 0.8rem;
+}
+
+.metricCard.expanded .trendIcon {
+  font-size: 0.9rem;
+}
+
+.trendLabel {
+  font-size: 0.9rem;
+  color: #718096;
+  font-weight: 400;
+}
+
+.metricCard.expanded .trendLabel {
+  font-size: 1rem;
+}
+
+.cardFooter {
+  border-top: 1px solid rgba(226, 232, 240, 0.6);
+  padding-top: 1rem;
+}
+
+.metricCard.expanded .cardFooter {
+  padding-top: 1.25rem;
+}
+
+.progressBar {
+  width: 100%;
+  height: 6px;
+  background: rgba(226, 232, 240, 0.6);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.metricCard.expanded .progressBar {
+  height: 8px;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #4fc3f7, #29b6f6);
+  border-radius: 10px;
+  transition: width 0.8s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .metricCard {
+    padding: 1.5rem;
+  }
+  
+  .metricCard.expanded {
+    padding: 2rem;
+  }
+  
+  .metricValue {
+    font-size: 2.5rem;
+  }
+  
+  .metricCard.expanded .metricValue {
+    font-size: 3rem;
+  }
+  
+  .iconContainer {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .metricCard.expanded .iconContainer {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .icon {
+    font-size: 1.25rem;
+  }
+  
+  .metricCard.expanded .icon {
+    font-size: 1.5rem;
+  }
+}

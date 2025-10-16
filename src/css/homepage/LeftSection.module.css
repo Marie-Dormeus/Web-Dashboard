@@ -1,0 +1,588 @@
+.leftSection {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 40px;
+  background: linear-gradient(135deg, #fffaf0 0%, #fef9f3 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.leftSection::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(212, 165, 116, 0.05) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.content {
+  width: 100%;
+  max-width: 400px;
+  animation: slideInLeft 0.8s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Header Styles */
+.header {
+  margin-bottom: 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #d4a574 0%, #b08c5d 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+}
+
+.logoIcon {
+  color: white;
+  font-size: 1.8rem;
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #8b4513;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.brandTagline {
+  font-size: 0.9rem;
+  color: #a0785a;
+  margin: 4px 0 0 0;
+  font-weight: 500;
+}
+
+/* Welcome Section */
+.welcome {
+  margin-bottom: 40px;
+}
+
+.welcomeTitle {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #5d4037;
+  margin: 0 0 12px 0;
+  line-height: 1.1;
+}
+
+.welcomeEmoji {
+  background: linear-gradient(135deg, #8b4513 0%, #d4a574 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.welcomeSubtitle {
+  color: #8d6e63;
+  font-size: 1.1rem;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Form Styles */
+.form {
+  width: 100%;
+}
+
+.inputGroup {
+  margin-bottom: 24px;
+}
+
+.inputContainer {
+  position: relative;
+  background: #faf3eb;
+  border-radius: 12px;
+  border: 2px solid #e8d5c4;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.inputContainer:focus-within {
+  border-color: #d4a574;
+  background: white;
+  box-shadow: 0 8px 25px rgba(212, 165, 116, 0.15);
+  transform: translateY(-2px);
+}
+
+.inputIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a0785a;
+  font-size: 1.1rem;
+  z-index: 2;
+  transition: all 0.3s ease;
+}
+
+.inputContainer:focus-within .inputIcon {
+  color: #8b4513;
+}
+
+.input {
+  width: 100%;
+  padding: 16px 50px 16px 48px;
+  border: none;
+  background: transparent;
+  font-size: 1rem;
+  outline: none;
+  color: #5d4037;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.input::placeholder {
+  color: #a0785a;
+  font-weight: 400;
+}
+
+.inputFocusLine {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #d4a574, #8b4513);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-50%);
+}
+
+.inputContainer:focus-within .inputFocusLine {
+  width: 100%;
+}
+
+.passwordToggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #a0785a;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.passwordToggle:hover {
+  color: #8b4513;
+  background: rgba(212, 165, 116, 0.1);
+}
+
+/* Form Options */
+.formOptions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0;
+}
+
+.checkboxContainer {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.checkbox {
+  display: none;
+}
+
+.checkboxCustom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #d4a574;
+  border-radius: 6px;
+  background: white;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.checkbox:checked + .checkboxCustom {
+  background: #d4a574;
+  border-color: #d4a574;
+}
+
+.checkIcon {
+  color: white;
+  font-size: 0.8rem;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+}
+
+.checkbox:checked + .checkboxCustom .checkIcon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkboxLabel {
+  color: #5d4037;
+  font-size: 0.95rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+.forgotLink {
+  color: #d4a574;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.forgotLink::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #d4a574;
+  transition: width 0.3s ease;
+}
+
+.forgotLink:hover::after {
+  width: 100%;
+}
+
+/* Submit Button */
+.submitButton {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #d4a574 0%, #b08c5d 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+}
+
+.submitButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(212, 165, 116, 0.4);
+}
+
+.submitButton:active {
+  transform: translateY(0);
+}
+
+.buttonIcon {
+  transition: transform 0.3s ease;
+}
+
+.submitButton:hover .buttonIcon {
+  transform: translateX(3px);
+}
+
+/* Security Footer */
+.securityFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  background: rgba(212, 165, 116, 0.08);
+  border-radius: 12px;
+  border: 1px solid rgba(212, 165, 116, 0.15);
+  color: #8d6e63;
+  font-size: 0.85rem;
+}
+
+.securityIcon {
+  color: #d4a574;
+  font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .leftSection {
+    padding: 40px 30px;
+  }
+  
+  .welcomeTitle {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .leftSection {
+    padding: 35px 25px;
+  }
+  
+  .brandName {
+    font-size: 1.8rem;
+  }
+  
+  .welcomeTitle {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .leftSection {
+    padding: 30px 20px;
+  }
+  
+  .content {
+    max-width: 100%;
+  }
+  
+  .welcomeTitle {
+    font-size: 1.8rem;
+  }
+  
+  .welcomeSubtitle {
+    font-size: 1rem;
+  }
+  
+  .formOptions {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .forgotLink {
+    align-self: flex-end;
+  }
+}
+
+
+/* Success Modal Styles - Improved */
+.successModal {
+  position: fixed;
+  right: 20px;
+  bottom: 30px;
+  z-index: 9999;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 
+    0 10px 25px rgba(16, 185, 129, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  font-weight: 400;
+  font-size: 0.95rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  
+  /* Entrance Animation */
+  animation: slideInUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  transform-origin: right bottom;
+  
+  /* Exit Animation (will be triggered by JS) */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.successModal.exiting {
+  animation: slideOutDown 0.4s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+.successContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.successContent svg {
+  height: 20px;
+  width: 20px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+  animation: iconPulse 0.6s ease-out 0.2s both;
+}
+
+/* Success state with subtle continuous animation */
+.successModal:not(.exiting)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+  border-radius: 12px;
+  animation: shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Animations */
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideOutDown {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+}
+
+@keyframes iconPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .successModal {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .successModal {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 12px 16px;
+  }
+  
+  .successContent {
+    gap: 10px;
+  }
+  
+  .successContent svg {
+    height: 18px;
+    width: 18px;
+  }
+}
+
+
+/* Add these to your existing LeftSection.module.css */
+
+/* Loading state for submit button */
+.submitButton.loading {
+  opacity: 0.8;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.submitButton.loading:hover {
+  transform: none !important;
+  box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3) !important;
+}
+
+/* Spinner animation */
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Disabled state for inputs */
+.input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.passwordToggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.passwordToggle:disabled:hover {
+  background: transparent;
+  color: #a0785a;
+}
+
+.checkbox:disabled + .checkboxCustom {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,258 @@
+/* DashboardInfo.module.css */
+.dashboardHeader {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto 2.5rem;
+    background: white;
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: 
+    0 8px 25px rgba(139, 69, 19, 0.08),
+    0 2px 5px rgba(139, 69, 19, 0.05);
+  border: 1px solid rgba(210, 180, 140, 0.3);
+  transition: all 0.3s ease;
+}
+
+.dashboardHeader.expanded {
+  max-width: 1600px;
+  padding: 3rem;
+  margin: 0 auto 3rem;
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.titleSection {
+  flex: 1;
+}
+
+.titleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.titleIcon {
+  font-size: 2rem;
+  color: #8B4513;
+  background: linear-gradient(135deg, #8B4513, #A0522D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.title {
+  font-size: 2.5rem;
+  font-weight: 400;
+  background: linear-gradient(135deg, #8B4513, #A0522D);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  line-height: 1.1;
+  font-family: 'Inter', sans-serif;
+}
+
+.dashboardHeader.expanded .title {
+  font-size: 2.75rem;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #8B4513;
+  margin: 0;
+  font-weight: 400;
+  padding-left: 3.5rem;
+  opacity: 0.8;
+}
+
+.dashboardHeader.expanded .subtitle {
+  font-size: 1.3rem;
+  padding-left: 4rem;
+}
+
+.userRole {
+  display: flex;
+  align-items: center;
+}
+
+.roleBadge {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: #8b4513c4;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.dashboardHeader.expanded .roleBadge {
+  padding: 1.25rem 2rem;
+}
+
+.roleBadge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 58, 138, 0.3);
+}
+
+.roleIcon {
+  font-size: 1.8rem;
+  color: white;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.dashboardHeader.expanded .roleIcon {
+  font-size: 2rem;
+}
+
+.roleInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.roleName {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.dashboardHeader.expanded .roleName {
+  font-size: 1.2rem;
+}
+
+.roleStatus {
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.dashboardHeader.expanded .roleStatus {
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .headerContent {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  
+  .userRole {
+    align-self: flex-end;
+  }
+  
+  .title {
+    font-size: 2.25rem;
+  }
+  
+  .dashboardHeader.expanded .title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboardHeader {
+    padding: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .dashboardHeader.expanded {
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .dashboardHeader.expanded .title {
+    font-size: 2.25rem;
+  }
+  
+  .titleWrapper {
+    gap: 0.75rem;
+  }
+  
+  .titleIcon {
+    font-size: 1.75rem;
+  }
+  
+  .dashboardHeader.expanded .titleIcon {
+    font-size: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 1.1rem;
+    padding-left: 2.75rem;
+  }
+  
+  .dashboardHeader.expanded .subtitle {
+    font-size: 1.2rem;
+    padding-left: 3rem;
+  }
+  
+  .roleBadge {
+    padding: 0.875rem 1.25rem;
+  }
+  
+  .dashboardHeader.expanded .roleBadge {
+    padding: 1rem 1.5rem;
+  }
+  
+  .roleIcon {
+    font-size: 1.5rem;
+  }
+  
+  .dashboardHeader.expanded .roleIcon {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboardHeader {
+    padding: 1.5rem;
+  }
+  
+  .dashboardHeader.expanded {
+    padding: 2rem;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+  }
+  
+  .dashboardHeader.expanded .title {
+    font-size: 2rem;
+  }
+  
+  .titleWrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .subtitle {
+    padding-left: 0;
+  }
+  
+  .dashboardHeader.expanded .subtitle {
+    padding-left: 0;
+  }
+  
+  .userRole {
+    align-self: stretch;
+  }
+  
+  .roleBadge {
+    justify-content: center;
+  }
+}
