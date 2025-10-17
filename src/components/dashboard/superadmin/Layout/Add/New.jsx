@@ -9,7 +9,7 @@ import styles from "@/css/dashboard/superadmin/New.module.css";
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 export default function New({ onSuccess, onError, onCreated }) {
-  const { fetchWithAuth, user } = useAuth();
+  const { fetchWithAuth, user, refreshAccessToken } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [role, setRole] = useState("ASSISTANT");
@@ -32,10 +32,20 @@ export default function New({ onSuccess, onError, onCreated }) {
   async function handleSubmit(e) {
     e.preventDefault();
     setLoading(true);
+
     try {
+      // Ensure we have a valid access token before making the request (same pattern as Growth)
+      const ok = await refreshAccessToken();
+      if (!ok) {
+        setLoading(false);
+        onError?.("Authentication required. Please sign in again.");
+        return;
+      }
+
       const url = `${API_BASE}/api/admin/users`;
       const res = await fetchWithAuth(url, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password, role }),
       });
 
@@ -43,10 +53,18 @@ export default function New({ onSuccess, onError, onCreated }) {
       try { data = await res.json(); } catch (err) { data = {}; }
 
       if (!res.ok) {
-        const msg = data?.error || data?.message || res.statusText || "Failed to create user";
-        throw new Error(msg);
+        // handle 401/403 explicitly (fetchWithAuth already attempted a refresh)
+        if (res.status === 401 || res.status === 403) {
+          onError?.("Unauthorized. Please sign in again.");
+        } else {
+          const msg = data?.error || data?.message || res.statusText || "Failed to create user";
+          onError?.(msg);
+        }
+        setLoading(false);
+        return;
       }
 
+      // Success
       setEmail("");
       setPassword("");
       setRole("ASSISTANT");
@@ -54,7 +72,8 @@ export default function New({ onSuccess, onError, onCreated }) {
       onSuccess?.(`User ${data.email || email} created successfully`);
       onCreated?.(data);
     } catch (err) {
-      onError?.(err.message || "Create user failed");
+      // network or unexpected error
+      onError?.(err?.message || "Create user failed");
     } finally {
       setLoading(false);
     }

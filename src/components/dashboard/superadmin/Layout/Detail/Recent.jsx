@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState, useRef, useMemo } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import styles from "@/css/dashboard/superadmin/Recent.module.css";
 import { useAuth } from "@/context/AuthContext"; 
 
@@ -27,6 +27,10 @@ const Recent = ({ isSidebarCollapsed }) => {
   const containerRef = useRef(null);
   const fetchingRef = useRef(false);
 
+  // keep a ref to the latest loadMore to avoid stale closures in interval
+  const loadMoreRef = useRef(null);
+  const intervalRef = useRef(null);
+
   // map server Activity -> UI activity object similar to your original sample
   const mapServerToUi = (srv) => {
     return {
@@ -35,9 +39,15 @@ const Recent = ({ isSidebarCollapsed }) => {
       contentRaw: srv.message || srv.type || "",
       timeIso: srv.time || null,
       time: srv.time ? timeAgo(srv.time) : "",
-      icon: srv.icon || (srv.type === "Payment received" ? "💰" : srv.type && srv.type.toLowerCase().includes("user") ? "👤" : "💞"),
+      icon:
+        srv.icon ||
+        (srv.type === "Payment received"
+          ? "💰"
+          : srv.type && srv.type.toLowerCase().includes("user")
+          ? "👤"
+          : "💞"),
       status: srv.status || "success",
-      priority: srv.priority || "medium"
+      priority: srv.priority || "medium",
     };
   };
 
@@ -52,8 +62,9 @@ const Recent = ({ isSidebarCollapsed }) => {
   };
 
   // load a page of activities (limit param refers to backend per-table limit; backend merges)
+  // NOTE: removed the `!hasMore` early-return so polling can still call this function
   const loadMore = async () => {
-    if (fetchingRef.current || !hasMore) return;
+    if (fetchingRef.current) return; // prevent overlapping calls
     fetchingRef.current = true;
     setLoading(true);
 
@@ -88,32 +99,41 @@ const Recent = ({ isSidebarCollapsed }) => {
       const srvActs = Array.isArray(data.activities) ? data.activities : [];
       const mapped = srvActs.map(mapServerToUi);
 
-      // append preserving order (backend returns newest first)
-      setActivities((prev) => [...prev, ...mapped]);
+      if (mapped.length > 0) {
+        // append preserving order (backend returns newest first)
+        setActivities((prev) => [...prev, ...mapped]);
+      }
 
       // set aggregates if present
       if (data.aggregates) setAggregates(data.aggregates);
 
       // nextCursor handling: backend returns ISO timestamp string for nextCursor or null
       if (data.nextCursor) {
-        // if no new items returned, stop
         if (srvActs.length === 0) {
+          // backend returned a cursor but no items — keep hasMore false for now
           setHasMore(false);
         } else {
           setNextCursor(data.nextCursor);
           setHasMore(srvActs.length > 0);
         }
       } else {
+        // backend indicates no older items right now; we still keep polling in background
         setHasMore(false);
       }
     } catch (e) {
       console.error("Failed to load activities:", e);
+      // keep polling; don't permanently disable retries
       setHasMore(false);
     } finally {
       setLoading(false);
       fetchingRef.current = false;
     }
   };
+
+  // keep ref pointing to latest loadMore
+  useEffect(() => {
+    loadMoreRef.current = loadMore;
+  }, [loadMore, nextCursor, fetchWithAuth, refreshAccessToken]); // update when dependencies change
 
   // initial load on mount (same pattern as Growth: wait for token)
   useEffect(() => {
@@ -123,7 +143,9 @@ const Recent = ({ isSidebarCollapsed }) => {
       if (!ok || !mounted) return;
       await loadMore();
     })();
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -142,7 +164,35 @@ const Recent = ({ isSidebarCollapsed }) => {
 
     el.addEventListener("scroll", onScroll);
     return () => el.removeEventListener("scroll", onScroll);
-  }, [hasMore, loadMore]);
+  }, [hasMore]);
+
+  // Silent background polling: call the API every 60 seconds
+  useEffect(() => {
+    // do not create multiple intervals
+    if (intervalRef.current) clearInterval(intervalRef.current);
+
+    // set interval to call the freshest loadMore via loadMoreRef
+    intervalRef.current = setInterval(() => {
+      // do not start a new call if one is already in progress
+      if (fetchingRef.current) return;
+      const fn = loadMoreRef.current;
+      if (typeof fn === "function") {
+        // call silently; no UI changes beyond appending items if any
+        fn().catch((err) => {
+          // swallow errors but log for dev
+          console.debug("Periodic activities poll error:", err);
+        });
+      }
+    }, 60000); // 60,000 ms = 1 minute
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // run once on mount
 
   const getActivityContent = (a) => {
     if (a.contentRaw) return a.contentRaw;
@@ -154,7 +204,7 @@ const Recent = ({ isSidebarCollapsed }) => {
       success: "#27ae60",
       warning: "#b41854ff",
       info: "#3498db",
-      error: "#700b39ff"
+      error: "#700b39ff",
     };
     return colors[status] || "#95a5a6";
   };
@@ -182,29 +232,20 @@ const Recent = ({ isSidebarCollapsed }) => {
             <div className={styles.activityContent}>
               <div className={styles.activityHeader}>
                 <span className={styles.activityType}>{activity.type}</span>
-                <span
-                  className={styles.statusDot}
-                  style={{ backgroundColor: getStatusColor(activity.status) }}
-                />
+                <span className={styles.statusDot} style={{ backgroundColor: getStatusColor(activity.status) }} />
               </div>
-              <div className={styles.activityDescription}>
-                {getActivityContent(activity)}
-              </div>
+              <div className={styles.activityDescription}>{getActivityContent(activity)}</div>
               <div className={styles.activityTime}>{activity.time}</div>
             </div>
           </div>
         ))}
 
         {loading && (
-          <div style={{ textAlign: "center", padding: 12, color: "#6A0DAD" }}>
-            Loading...
-          </div>
+          <div style={{ textAlign: "center", padding: 12, color: "#6A0DAD" }}>Loading...</div>
         )}
 
         {!hasMore && !loading && activities.length === 0 && (
-          <div style={{ textAlign: "center", padding: 12, color: '#a1887f' }}>
-            No recent activity
-          </div>
+          <div style={{ textAlign: "center", padding: 12, color: "#a1887f" }}>No recent activity</div>
         )}
       </div>
 

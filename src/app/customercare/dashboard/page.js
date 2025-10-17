@@ -3,7 +3,7 @@ import React from 'react';
 import ClientOnly from '@/context/ClientOnly';
 import AuthGate from '@/context/AuthGate';
 import RoleGate from '@/context/RoleGate'; 
-import Holder from '@/components/dashboard/superadmin/Layout/Holder';
+import Holder from '@/components/dashboard/assistant/Layout/Holder';
 
 export default function DashboardPage() {
   return (

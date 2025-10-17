@@ -1,9 +1,20 @@
-import RoleAuthGate from '@/sessions/RoleAuthGate';
+// app/superadmin/dashboard/page.jsx
+import React from 'react';
+import ClientOnly from '@/context/ClientOnly';
+import AuthGate from '@/context/AuthGate';
+import RoleGate from '@/context/RoleGate'; 
+import Holder from '@/components/dashboard/assistant/Layout/Holder';
 
-export default function ITSupportDashboardPage() {
+export default function DashboardPage() {
   return (
-    <RoleAuthGate requiredRole="IT_SUPPORT">
-
-    </RoleAuthGate>
+    <ClientOnly>
+      {/* AuthGate will verify the token / refresh if needed. */}
+      <AuthGate>
+        {/* Optional: require SUPERADMIN role only */}
+        <RoleGate allowedRoles={['IT_SUPPORT']}>
+          <Holder />
+        </RoleGate>
+      </AuthGate>
+    </ClientOnly>
   );
 }
