@@ -39,32 +39,24 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
     {
       name: 'Main',
       items: [
-        { name: 'Dashboard', icon: faChartLine, path: '/superadmin/dashboard' },
-        { name: 'Analytics', icon: faChartBar, path: '/superadmin/analytics' }
+        { name: 'Dashboard', icon: faChartLine, path: '/fyndr/dashboard' },
+        { name: 'Analytics', icon: faChartBar, path: '/fyndr/analytics' }
       ]
     },
     {
       name: 'Management',
       items: [
-        { name: 'Users', icon: faUsers, path: '/superadmin/users' },
-        { name: 'Roles & Permissions', icon: faUserCircle, path: '/superadmin/profile' },
-        { name: 'Matches', icon: faHeart, path: '/superadmin/matches' },
-        { name: 'Conversation', icon: faComments, path: '/superadmin/conversation' }
-      ]
-    },
-    {
-      name: 'Business',
-      items: [
-        { name: 'Affiliates', icon: faHandshake, path: '/superadmin/affiliates' },
-        { name: 'Revenue', icon: faMoneyBillWave, path: '/superadmin/revenue' }
+        { name: 'Users', icon: faUsers, path: '/fyndr/users' },
+        { name: 'Matches', icon: faHeart, path: '/fyndr/matches' },
+        { name: 'Conversation', icon: faComments, path: '/fyndr/conversation' }
       ]
     },
     {
       name: 'Systems',
       items: [
-        { name: 'Reports', icon: faClipboardList, path: '/superadmin/reports' },
-        { name: 'Moderation', icon: faShieldAlt, path: '/superadmin/moderation' },
-        { name: 'Settings', icon: faCog, path: '/superadmin/settings' }
+        { name: 'Reports', icon: faClipboardList, path: '/fyndr/reports' },
+        { name: 'Moderation', icon: faShieldAlt, path: '/fyndr/moderation' },
+        { name: 'Settings', icon: faCog, path: '/fyndr/settings' }
       ]
     }
   ];
@@ -96,7 +88,7 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
           <div className={styles.logoPlaceholder}>
             <span className={styles.logoText}>F</span>
           </div>
-          {!isCollapsed && <h1 className={styles.appName}>Fynder</h1>}
+          {!isCollapsed && <h1 className={styles.appName}>Fyndr</h1>}
         </div>
         <button 
           className={styles.toggleButton}

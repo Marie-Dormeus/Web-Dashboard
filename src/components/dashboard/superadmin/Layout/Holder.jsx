@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Sidebar from "./Sidebar";
 import Main from "./Main";
+import Navbar from "./Navbar";
 import styles from "@/css/dashboard/superadmin/Holder.module.css";
 
 export default function Holder({ sidebarContent, mainContent }) {
@@ -19,6 +20,7 @@ export default function Holder({ sidebarContent, mainContent }) {
       </aside>
 
       <section className={styles.mainWrapper}>
+        <Navbar/>
         <Main isSidebarCollapsed={isSidebarCollapsed}>{mainContent}</Main>
       </section>
     </div>

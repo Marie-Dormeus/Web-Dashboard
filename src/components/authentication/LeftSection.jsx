@@ -60,16 +60,16 @@ const LeftSection = () => {
         router.push('/superadmin/dashboard/');
         break;
       case 'ASSISTANT':
-        router.push('/assistant/dashboard/');
+        router.push('/fyndr/dashboard/');
         break;
       case 'CUSTOMER_CARE':
-        router.push('/customercare/dashboard/');
+        router.push('/fyndr/dashboard/');
         break;
       case 'IT_SUPPORT':
-        router.push('/support/dashboard/');
+        router.push('/fyndr/dashboard/');
         break;
       case 'MARKETING':
-        router.push('/marketing/dashboard/');
+        router.push('/fyndr/dashboard/');
         break;
       default:
         router.push('/');

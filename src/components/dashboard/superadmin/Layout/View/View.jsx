@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import styles from "@/css/dashboard/superadmin/View.module.css";
 import { useAuth } from "@/context/AuthContext";
 
@@ -42,6 +42,15 @@ export default function View({ isSidebarCollapsed }) {
 
   // dropdown
   const [showFilter, setShowFilter] = useState(false);
+
+  // detect mobile viewport to limit numeric buttons
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 480);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   // fetch a page (always using pageDisplaySize as limit)
   const fetchUsers = async ({ filterKey = filter, page = 1 } = {}) => {
@@ -105,6 +114,24 @@ export default function View({ isSidebarCollapsed }) {
 
   // compute number of pages from totalCount
   const pages = Math.max(1, Math.ceil((totalCount || 0) / pageDisplaySize));
+
+  // compute which numeric page buttons to show
+  const pageButtons = useMemo(() => {
+    if (!isMobile) {
+      return Array.from({ length: pages }, (_, i) => i + 1);
+    }
+    // mobile: show at most 2 buttons
+    if (pages <= 2) return Array.from({ length: pages }, (_, i) => i + 1);
+    if (currentPage >= pages) {
+      // last page selected -> show last two
+      return [pages - 1, pages];
+    }
+    // otherwise show current and next
+    const next = Math.min(pages, currentPage + 1);
+    // ensure unique and within bounds
+    const arr = Array.from(new Set([currentPage, next])).filter(n => n >= 1 && n <= pages);
+    return arr;
+  }, [pages, currentPage, isMobile]);
 
   // UI helpers
   const activeCount = users.filter(u => u.status === "Active").length;
@@ -286,7 +313,7 @@ export default function View({ isSidebarCollapsed }) {
             Previous
           </button>
 
-          {Array.from({ length: pages }, (_, i) => i + 1).map(p => (
+          {pageButtons.map(p => (
             <button
               key={p}
               className={`${styles.paginationBtn} ${p === currentPage ? styles.active : ""}`}

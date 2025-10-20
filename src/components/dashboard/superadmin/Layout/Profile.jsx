@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Sidebar from "./Sidebar";
 import Add from "./Add";
+import Navbar from "./Navbar";
 import styles from "@/css/dashboard/superadmin/profile.module.css";
 
 export default function Profile({ sidebarContent, mainContent }) {
@@ -19,6 +20,7 @@ export default function Profile({ sidebarContent, mainContent }) {
       </aside>
 
       <section className={styles.mainWrapper}>
+        <Navbar/>
         <Add isSidebarCollapsed={isSidebarCollapsed}>{mainContent}</Add>
       </section>
     </div>

@@ -40,7 +40,7 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
       name: 'Main',
       items: [
         { name: 'Dashboard', icon: faChartLine, path: '/superadmin/dashboard' },
-        { name: 'Analytics', icon: faChartBar, path: '/superadmin/analytics' }
+        { name: 'Analytics', icon: faChartBar, path: '/fyndr/analytics' }
       ]
     },
     {
@@ -48,8 +48,8 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
       items: [
         { name: 'Users', icon: faUsers, path: '/superadmin/users' },
         { name: 'Roles & Permissions', icon: faUserCircle, path: '/superadmin/profile' },
-        { name: 'Matches', icon: faHeart, path: '/superadmin/matches' },
-        { name: 'Conversation', icon: faComments, path: '/superadmin/conversation' }
+        { name: 'Matches', icon: faHeart, path: '/fyndr/matches' },
+        { name: 'Conversation', icon: faComments, path: '/fyndr/conversation' }
       ]
     },
     {
@@ -62,9 +62,9 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
     {
       name: 'Systems',
       items: [
-        { name: 'Reports', icon: faClipboardList, path: '/superadmin/reports' },
-        { name: 'Moderation', icon: faShieldAlt, path: '/superadmin/moderation' },
-        { name: 'Settings', icon: faCog, path: '/superadmin/settings' }
+        { name: 'Reports', icon: faClipboardList, path: '/fyndr/reports' },
+        { name: 'Moderation', icon: faShieldAlt, path: '/fyndr/moderation' },
+        { name: 'Settings', icon: faCog, path: '/fyndr/settings' }
       ]
     }
   ];
@@ -96,7 +96,7 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
           <div className={styles.logoPlaceholder}>
             <span className={styles.logoText}>F</span>
           </div>
-          {!isCollapsed && <h1 className={styles.appName}>Fynder</h1>}
+          {!isCollapsed && <h1 className={styles.appName}>Fyndr</h1>}
         </div>
         <button 
           className={styles.toggleButton}

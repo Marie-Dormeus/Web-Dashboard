@@ -45,6 +45,7 @@
 @media (max-width: 720px) {
   .holder {
     flex-direction: column;
+    margin-top: 40px;
     gap: 12px;
   }
   .sidebarWrapper {

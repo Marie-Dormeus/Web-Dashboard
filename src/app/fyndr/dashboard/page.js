@@ -2,7 +2,6 @@
 import React from 'react';
 import ClientOnly from '@/context/ClientOnly';
 import AuthGate from '@/context/AuthGate';
-import RoleGate from '@/context/RoleGate'; 
 import Holder from '@/components/dashboard/assistant/Layout/Holder';
 
 export default function DashboardPage() {
@@ -10,10 +9,7 @@ export default function DashboardPage() {
     <ClientOnly>
       {/* AuthGate will verify the token / refresh if needed. */}
       <AuthGate>
-        {/* Optional: require SUPERADMIN role only */}
-        <RoleGate allowedRoles={['ASSISTANT']}>
           <Holder />
-        </RoleGate>
       </AuthGate>
     </ClientOnly>
   );
