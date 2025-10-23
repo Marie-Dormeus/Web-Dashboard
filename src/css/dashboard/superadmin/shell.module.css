@@ -1,0 +1,126 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f4f0 0%, #e8e0d8 50%, #d4c9bc 100%);
+  padding: 24px;
+  gap: 24px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.backgroundDesign {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.geometricShape1 {
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  opacity: 0.1;
+  animation: float 25s ease-in-out infinite;
+}
+
+.geometricShape2 {
+  position: absolute;
+  bottom: -150px;
+  left: -150px;
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  opacity: 0.08;
+  animation: float 30s ease-in-out infinite reverse;
+}
+
+.geometricShape3 {
+  position: absolute;
+  top: 50%;
+  right: 20%;
+  width: 200px;
+  height: 200px;
+  background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%);
+  border-radius: 50% 20% 70% 40% / 40% 60% 40% 60%;
+  opacity: 0.05;
+  animation: float 20s ease-in-out infinite;
+}
+
+.headerSection {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.contentSection {
+  flex: 1;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  border: 1px solid #e5e7eb;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 2;
+}
+
+.contentSection:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg) scale(1); 
+  }
+  33% { 
+    transform: translateY(-20px) rotate(120deg) scale(1.05); 
+  }
+  66% { 
+    transform: translateY(10px) rotate(240deg) scale(0.95); 
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .shell {
+    padding: 16px;
+    gap: 16px;
+  }
+  
+  .contentSection {
+    border-radius: 20px;
+  }
+  
+  .geometricShape1,
+  .geometricShape2,
+  .geometricShape3 {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .shell {
+    padding: 12px;
+  }
+}

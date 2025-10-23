@@ -1,0 +1,289 @@
+.revenueCard {
+  background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  animation: cardEntrance 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.revenueCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.revenueCard:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 
+    0 25px 60px rgba(0, 0, 0, 0.15),
+    0 2px 8px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-color: #d1d5db;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+}
+
+.headerContent {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.iconWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  font-size: 40px;
+  filter: drop-shadow(0 4px 8px rgba(59, 130, 246, 0.3));
+  position: relative;
+  z-index: 2;
+}
+
+.iconGlow {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-radius: 50%;
+  opacity: 0.1;
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.titleSection {
+  flex: 1;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0 0 6px 0;
+  color: #1f2937;
+  letter-spacing: -0.25px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0f9ff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #e0f2fe;
+  font-size: 12px;
+  font-weight: 400;
+  color: #0369a1;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  background: #0ea5e9;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+.amountSection {
+  margin-bottom: 28px;
+}
+
+.amountContainer {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.currency {
+  font-size: 28px;
+  font-weight: 400;
+  color: #3b82f6;
+}
+
+.amount {
+  font-size: 48px;
+  font-weight: 400;
+  color: #1f2937;
+  line-height: 1;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, #1f2937, #374151);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.trendIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.trendArrow {
+  font-size: 18px;
+  color: #10b981;
+}
+
+.trendValue {
+  font-weight: 400;
+  color: #10b981;
+}
+
+.trendPeriod {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  align-items: center;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid #f1f5f9;
+}
+
+.metricItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.metricIcon {
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+.metricContent {
+  flex: 1;
+}
+
+.metricValue {
+  font-size: 16px;
+  font-weight: 400;
+  color: #1f2937;
+  margin-bottom: 2px;
+}
+
+.metricLabel {
+  font-size: 11px;
+  color: #6b7280;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metricDivider {
+  width: 1px;
+  height: 30px;
+  background: #e5e7eb;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 0.1;
+  }
+  50% { 
+    transform: scale(1.1); 
+    opacity: 0.15;
+  }
+}
+
+@keyframes blink {
+  0%, 50% { 
+    opacity: 1; 
+  }
+  51%, 100% { 
+    opacity: 0.3; 
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { 
+    background-position: -200% 0; 
+  }
+  50% { 
+    background-position: 200% 0; 
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .revenueCard {
+    max-width: 400px;
+    padding: 28px;
+  }
+  
+  .amount {
+    font-size: 42px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .revenueCard {
+    max-width: 100%;
+    padding: 24px;
+    border-radius: 20px;
+  }
+  
+  .amount {
+    font-size: 36px;
+  }
+  
+  .metricsGrid {
+    padding: 16px;
+    gap: 12px;
+  }
+  
+  .metricItem {
+    gap: 8px;
+  }
+  
+  .metricValue {
+    font-size: 14px;
+  }
+}
