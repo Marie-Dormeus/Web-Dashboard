@@ -1,0 +1,71 @@
+name: Zero-Downtime Next.js Deployment
+
+on:
+  push:
+    branches:
+      - nextapp
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build app
+        run: npm run build
+
+      - name: Package build
+        run: tar -czf release.tar.gz .next package.json next.config.mjs public
+
+      - name: Upload to server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "release.tar.gz"
+          target: "/tmp/nextapp-release.tar.gz"
+
+      - name: Deploy on server (atomic)
+        uses: appleboy/ssh-action@v0.1.7
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            set -e
+            APP_PATH=${{ secrets.APP_PATH }}
+            RELEASES_DIR="$APP_PATH/releases"
+            TIMESTAMP=$(date +%Y%m%d%H%M%S)
+            NEW_RELEASE="$RELEASES_DIR/$TIMESTAMP"
+            CURRENT_LINK="$APP_PATH/current"
+
+            echo "==> Creating release $NEW_RELEASE"
+            mkdir -p $NEW_RELEASE
+            tar -xzf /tmp/nextapp-release.tar.gz -C $NEW_RELEASE
+            rm -f /tmp/nextapp-release.tar.gz
+
+            cd $NEW_RELEASE
+            npm install --omit=dev
+
+            echo "==> Updating symlink"
+            ln -sfn $NEW_RELEASE $CURRENT_LINK
+
+            echo "==> Reloading PM2"
+            cd $CURRENT_LINK
+            pm2 start npm --name "nextapp" -- start || true
+            pm2 reload nextapp
+            pm2 save
+
+            echo "==> Cleaning up old releases"
+            ls -dt $RELEASES_DIR/* | tail -n +6 | xargs rm -rf || true
