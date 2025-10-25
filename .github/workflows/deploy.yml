@@ -54,7 +54,6 @@ jobs:
             mkdir -p $NEW_RELEASE
             tar -xzf /tmp/release.tar.gz -C $NEW_RELEASE
             rm -f /tmp/release.tar.gz
-# Link shared environment file
             ln -sf $APP_PATH/shared/.env $NEW_RELEASE/.env
             cd $NEW_RELEASE
             npm install --omit=dev
