@@ -30,11 +30,11 @@ jobs:
       - name: Upload to server
         uses: appleboy/scp-action@v0.1.7
         with:
-          host: ${{ secrets.VM_HOST }}
-          username: ${{ secrets.VM_USERNAME }}
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: "release.tar.gz"
-          target: "/tmp/nextapp-release.tar.gz"
+          target: "/tmp"
 
       - name: Deploy on server (atomic)
         uses: appleboy/ssh-action@v0.1.7
