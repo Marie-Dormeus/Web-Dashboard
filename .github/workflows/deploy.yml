@@ -39,12 +39,12 @@ jobs:
       - name: Deploy on server (atomic)
         uses: appleboy/ssh-action@v0.1.7
         with:
-          host: ${{ secrets.VM_HOST }}
-          username: ${{ secrets.VM_USERNAME }}
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             set -e
-            APP_PATH="/var/www/nextapp"   # 👈 Hardcoded absolute path
+            APP_PATH="/var/www/nextapp"
             RELEASES_DIR="$APP_PATH/releases"
             TIMESTAMP=$(date +%Y%m%d%H%M%S)
             NEW_RELEASE="$RELEASES_DIR/$TIMESTAMP"
@@ -52,8 +52,8 @@ jobs:
 
             echo "==> Creating release $NEW_RELEASE"
             mkdir -p $NEW_RELEASE
-            tar -xzf /tmp/nextapp-release.tar.gz -C $NEW_RELEASE
-            rm -f /tmp/nextapp-release.tar.gz
+            tar -xzf /tmp/release.tar.gz -C $NEW_RELEASE
+            rm -f /tmp/release.tar.gz
 
             cd $NEW_RELEASE
             npm install --omit=dev
