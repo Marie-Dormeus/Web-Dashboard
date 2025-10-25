@@ -44,7 +44,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             set -e
-            APP_PATH=${{ secrets.APP_PATH }}
+            APP_PATH="/var/www/nextapp"   # 👈 Hardcoded absolute path
             RELEASES_DIR="$APP_PATH/releases"
             TIMESTAMP=$(date +%Y%m%d%H%M%S)
             NEW_RELEASE="$RELEASES_DIR/$TIMESTAMP"
