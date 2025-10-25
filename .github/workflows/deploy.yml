@@ -18,16 +18,13 @@ jobs:
         with:
           node-version: 20
 
-      - name: Install dependencies
+      - name: Install dependencies (for packaging)
         run: npm ci
 
-      - name: Build Next.js app
-        run: npm run build
+      - name: Package source for server build
+        run: tar -czf release.tar.gz package.json package-lock.json next.config.mjs public src
 
-      - name: Package build for deployment
-        run: tar -czf release.tar.gz .next package.json next.config.mjs public
-
-      - name: Upload release package to server
+      - name: Upload source package to server
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VM_HOST }}
@@ -44,6 +41,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             set -e
+
             APP_PATH="/var/www/nextapp"
             RELEASES_DIR="$APP_PATH/releases"
             TIMESTAMP=$(date +%Y%m%d%H%M%S)
@@ -54,9 +52,16 @@ jobs:
             mkdir -p $NEW_RELEASE
             tar -xzf /tmp/release.tar.gz -C $NEW_RELEASE
             rm -f /tmp/release.tar.gz
+
+            echo "==> Linking environment file"
             ln -sf $APP_PATH/shared/.env $NEW_RELEASE/.env
+
+            echo "==> Installing dependencies"
             cd $NEW_RELEASE
-            npm install --omit=dev
+            npm ci --omit=dev
+
+            echo "==> Building Next.js app"
+            npm run build
 
             echo "==> Updating symlink"
             ln -sfn $NEW_RELEASE $CURRENT_LINK
