@@ -22,7 +22,7 @@ jobs:
         run: npm ci
 
       - name: Package source for server build
-        run: tar -czf release.tar.gz package.json package-lock.json next.config.mjs public src
+        run: tar -czf release.tar.gz package.json package-lock.json next.config.mjs jsconfig.json public src
 
       - name: Upload source package to server
         uses: appleboy/scp-action@v0.1.7
