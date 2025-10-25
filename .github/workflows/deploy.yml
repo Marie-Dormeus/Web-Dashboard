@@ -3,7 +3,7 @@ name: Zero-Downtime Next.js Deployment
 on:
   push:
     branches:
-      - nextapp
+      - next_app
 
 jobs:
   deploy:
