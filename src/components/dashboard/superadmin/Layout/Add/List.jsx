@@ -1,23 +1,7 @@
-// List.jsx
+// List.jsx - Premium Design
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faListUl, 
-  faUser, 
-  faUserTag, 
-  faCircle, 
-  faPlay, 
-  faPause, 
-  faTrash, 
-  faSpinner,
-  faShieldAlt,
-  faUsersSlash,
-  faCog,
-  faSearch,
-  faFilter
-} from '@fortawesome/free-solid-svg-icons';
 import styles from "@/css/dashboard/superadmin/List.module.css";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
@@ -52,12 +36,11 @@ export default function List({ onSuccess, onError, refreshSignal }) {
     load();
   }, [load, refreshSignal]);
 
-  // Fixed search filter - safely handle different ID types
   const filteredUsers = users.filter(user => {
     const searchLower = searchTerm.toLowerCase();
     const matchesSearch = 
       user.email.toLowerCase().includes(searchLower) ||
-      String(user.id).toLowerCase().includes(searchLower) || // Convert to string first
+      String(user.id).toLowerCase().includes(searchLower) ||
       (user.role && user.role.toLowerCase().includes(searchLower));
     
     const matchesStatus = statusFilter === "ALL" || 
@@ -107,7 +90,7 @@ export default function List({ onSuccess, onError, refreshSignal }) {
     return (
       <div className={styles.unauthorized}>
         <div className={styles.unauthorizedIcon}>
-          <FontAwesomeIcon icon={faShieldAlt} />
+          <span>🛡️</span>
         </div>
         <div className={styles.unauthorizedContent}>
           <h3>Access Restricted</h3>
@@ -119,14 +102,14 @@ export default function List({ onSuccess, onError, refreshSignal }) {
 
   return (
     <div className={styles.wrapper}>
-      {/* Enhanced Header with Filters */}
+      {/* Premium Header */}
       <div className={styles.header}>
         <div className={styles.titleSection}>
           <div className={styles.iconWrapper}>
-            <FontAwesomeIcon icon={faListUl} />
+            <span>📊</span>
           </div>
           <div>
-            <h3 className={styles.title}>User Management</h3>
+            <h3 className={styles.title}>User Directory</h3>
             <p className={styles.subtitle}>
               {filteredUsers.length} of {users.length} users shown
             </p>
@@ -135,7 +118,7 @@ export default function List({ onSuccess, onError, refreshSignal }) {
         
         <div className={styles.controls}>
           <div className={styles.searchWrapper}>
-            <FontAwesomeIcon icon={faSearch} className={styles.searchIcon} />
+            <span className={styles.searchIcon}>🔍</span>
             <input
               type="text"
               placeholder="Search users by email, ID, or role..."
@@ -146,7 +129,7 @@ export default function List({ onSuccess, onError, refreshSignal }) {
           </div>
           
           <div className={styles.filterWrapper}>
-            <FontAwesomeIcon icon={faFilter} className={styles.filterIcon} />
+            <span className={styles.filterIcon}>⚡</span>
             <select 
               value={statusFilter} 
               onChange={(e) => setStatusFilter(e.target.value)}
@@ -159,7 +142,7 @@ export default function List({ onSuccess, onError, refreshSignal }) {
           </div>
           
           <button className={styles.refreshBtn} onClick={load} disabled={loading}>
-            <FontAwesomeIcon icon={faCog} className={loading ? styles.spinning : ''} />
+            <span className={loading ? styles.spinning : ''}>🔄</span>
             {loading ? 'Refreshing...' : 'Refresh'}
           </button>
         </div>
@@ -168,7 +151,7 @@ export default function List({ onSuccess, onError, refreshSignal }) {
       <div className={styles.tableContainer}>
         {loading ? (
           <div className={styles.loadingState}>
-            <FontAwesomeIcon icon={faSpinner} className={styles.spinner} />
+            <span className={styles.spinner}>⏳</span>
             <span>Loading user data...</span>
             <p>Please wait while we fetch the latest information</p>
           </div>
@@ -178,11 +161,11 @@ export default function List({ onSuccess, onError, refreshSignal }) {
               <thead>
                 <tr>
                   <th className={styles.userHeader}>
-                    <FontAwesomeIcon icon={faUser} />
+                    <span>👤</span>
                     User
                   </th>
                   <th className={styles.roleHeader}>
-                    <FontAwesomeIcon icon={faUserTag} />
+                    <span>🎯</span>
                     Role
                   </th>
                   <th className={styles.statusHeader}>Status</th>
@@ -194,11 +177,11 @@ export default function List({ onSuccess, onError, refreshSignal }) {
                   <tr key={u.id} className={styles.tableRow}>
                     <td className={styles.userCell}>
                       <div className={styles.userAvatar}>
-                        <FontAwesomeIcon icon={faUser} />
+                        <span>👤</span>
                       </div>
                       <div className={styles.userInfo}>
                         <div className={styles.userEmail}>{u.email}</div>
-                        <div className={styles.userId}>ID: {String(u.id)}</div> {/* Safely display ID */}
+                        <div className={styles.userId}>ID: {String(u.id)}</div>
                       </div>
                     </td>
                     <td>
@@ -208,10 +191,9 @@ export default function List({ onSuccess, onError, refreshSignal }) {
                     </td>
                     <td>
                       <div className={`${styles.status} ${u.active ? styles.active : styles.inactive}`}>
-                        <FontAwesomeIcon 
-                          icon={faCircle} 
-                          className={u.active ? styles.statusActive : styles.statusInactive} 
-                        />
+                        <span className={u.active ? styles.statusActive : styles.statusInactive}>
+                          {u.active ? "👁️" : "👁️‍🗨️"}
+                        </span>
                         {u.active ? "Active" : "Inactive"}
                       </div>
                     </td>
@@ -221,7 +203,7 @@ export default function List({ onSuccess, onError, refreshSignal }) {
                         onClick={() => toggleActive(u.id, !u.active, u.email)}
                         title={u.active ? "Deactivate User" : "Activate User"}
                       >
-                        <FontAwesomeIcon icon={u.active ? faPause : faPlay} />
+                        <span>{u.active ? "⏸️" : "▶️"}</span>
                         <span>{u.active ? "Deactivate" : "Activate"}</span>
                       </button>
                       <button 
@@ -229,7 +211,7 @@ export default function List({ onSuccess, onError, refreshSignal }) {
                         onClick={() => handleDelete(u.id, u.email)}
                         title="Delete User"
                       >
-                        <FontAwesomeIcon icon={faTrash} />
+                        <span>🗑️</span>
                         <span>Delete</span>
                       </button>
                     </td>
@@ -239,7 +221,7 @@ export default function List({ onSuccess, onError, refreshSignal }) {
                   <tr>
                     <td colSpan="4" className={styles.emptyState}>
                       <div className={styles.emptyIcon}>
-                        <FontAwesomeIcon icon={faUsersSlash} />
+                        <span>👥</span>
                       </div>
                       <h4>No Users Found</h4>
                       <p>

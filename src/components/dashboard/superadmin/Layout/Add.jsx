@@ -5,8 +5,6 @@ import List from "./Add/List";
 import New from "./Add/New";
 import Success from "./Add/Success";
 import Error from "./Add/Error";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUsers, faUserCircle, faShieldAlt, faUserPlus, faList } from '@fortawesome/free-solid-svg-icons';
 import styles from "@/css/dashboard/superadmin/Add.module.css";
 
 export default function Add({ isSidebarCollapsed }) {
@@ -29,60 +27,70 @@ export default function Add({ isSidebarCollapsed }) {
 
   return (
     <div className={`${styles.container} ${isSidebarCollapsed ? styles.expanded : ''}`}>
-      {/* Enhanced Hero Section */}
+      {/* Premium Hero Section */}
       <div className={styles.heroSection}>
-        <div className={styles.heroBackground}></div>
         <div className={styles.heroContent}>
-          <div className={styles.heroIcon}>
-            <FontAwesomeIcon icon={faUsers} />
+          <div className={styles.heroIconWrapper}>
+            <div className={styles.heroIcon}>👥</div>
+            <div className={styles.iconGlow}></div>
           </div>
           <div className={styles.heroText}>
-            <h1 className={styles.header}>User Management</h1>
+            <h1 className={styles.header}>
+              User Management
+              <span className={styles.sparkle}> ✨</span>
+            </h1>
             <p className={styles.subheader}>
-              Create and manage user accounts with different roles and permissions
+              Create and manage user accounts with precision and control across your organization
             </p>
           </div>
         </div>
         
         <div className={styles.heroStats}>
           <div className={styles.stat}>
-            <div className={styles.statIcon}>
-              <FontAwesomeIcon icon={faUserPlus} />
-            </div>
+            <div className={styles.statIcon}>👤</div>
             <div className={styles.statNumber}>Create</div>
             <div className={styles.statLabel}>New Users</div>
+            <div className={styles.statHoverEffect}></div>
           </div>
           <div className={styles.stat}>
-            <div className={styles.statIcon}>
-              <FontAwesomeIcon icon={faList} />
-            </div>
+            <div className={styles.statIcon}>📊</div>
             <div className={styles.statNumber}>Manage</div>
             <div className={styles.statLabel}>All Users</div>
+            <div className={styles.statHoverEffect}></div>
           </div>
           <div className={styles.stat}>
-            <div className={styles.statIcon}>
-              <FontAwesomeIcon icon={faShieldAlt} />
-            </div>
+            <div className={styles.statIcon}>🛡️</div>
             <div className={styles.statNumber}>Secure</div>
             <div className={styles.statLabel}>Admin Control</div>
+            <div className={styles.statHoverEffect}></div>
           </div>
         </div>
       </div>
 
-      {/* Enhanced Grid Layout */}
+      {/* Premium Grid Layout */}
       <div className={styles.grid}>
         <div className={styles.col}>
           <div className={styles.cardHeader}>
-            <FontAwesomeIcon icon={faUserPlus} className={styles.cardIcon} />
-            <h3>Create User</h3>
+            <div className={styles.cardIconWrapper}>
+              <span className={styles.cardIcon}>➕</span>
+            </div>
+            <div>
+              <h3>Create New User</h3>
+              <p>Add new team members to the system</p>
+            </div>
           </div>
           <New onSuccess={showSuccess} onError={showError} onCreated={handleUserCreated} />
         </div>
         
         <div className={styles.col}>
           <div className={styles.cardHeader}>
-            <FontAwesomeIcon icon={faList} className={styles.cardIcon} />
-            <h3>User List</h3>
+            <div className={styles.cardIconWrapper}>
+              <span className={styles.cardIcon}>📋</span>
+            </div>
+            <div>
+              <h3>User Directory</h3>
+              <p>Manage existing users and permissions</p>
+            </div>
           </div>
           <List onSuccess={showSuccess} onError={showError} refreshSignal={refreshSignal} />
         </div>

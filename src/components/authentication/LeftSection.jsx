@@ -112,7 +112,7 @@ const LeftSection = () => {
               <FontAwesomeIcon icon={faMugHot} className={styles.logoIcon} />
             </div>
             <div className={styles.brandText}>
-              <h1 className={styles.brandName}>Fynder</h1>
+              <h1 className={styles.brandName}>Fyndr</h1>
               <p className={styles.brandTagline}>Administrator side</p>
             </div>
           </div>

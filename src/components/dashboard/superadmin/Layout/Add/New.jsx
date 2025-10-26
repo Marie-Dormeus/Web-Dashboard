@@ -2,8 +2,6 @@
 "use client";
 import React, { useState } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUserPlus, faEnvelope, faLock, faUserTag, faSpinner, faShieldAlt, faCaretDown } from '@fortawesome/free-solid-svg-icons';
 import styles from "@/css/dashboard/superadmin/New.module.css";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
@@ -19,7 +17,7 @@ export default function New({ onSuccess, onError, onCreated }) {
     return (
       <div className={styles.unauthorized}>
         <div className={styles.unauthorizedIcon}>
-          <FontAwesomeIcon icon={faShieldAlt} />
+          <span>🛡️</span>
         </div>
         <div className={styles.unauthorizedContent}>
           <h3>Access Restricted</h3>
@@ -34,7 +32,6 @@ export default function New({ onSuccess, onError, onCreated }) {
     setLoading(true);
 
     try {
-      // Ensure we have a valid access token before making the request (same pattern as Growth)
       const ok = await refreshAccessToken();
       if (!ok) {
         setLoading(false);
@@ -53,7 +50,6 @@ export default function New({ onSuccess, onError, onCreated }) {
       try { data = await res.json(); } catch (err) { data = {}; }
 
       if (!res.ok) {
-        // handle 401/403 explicitly (fetchWithAuth already attempted a refresh)
         if (res.status === 401 || res.status === 403) {
           onError?.("Unauthorized. Please sign in again.");
         } else {
@@ -64,7 +60,6 @@ export default function New({ onSuccess, onError, onCreated }) {
         return;
       }
 
-      // Success
       setEmail("");
       setPassword("");
       setRole("ASSISTANT");
@@ -72,7 +67,6 @@ export default function New({ onSuccess, onError, onCreated }) {
       onSuccess?.(`User ${data.email || email} created successfully`);
       onCreated?.(data);
     } catch (err) {
-      // network or unexpected error
       onError?.(err?.message || "Create user failed");
     } finally {
       setLoading(false);
@@ -85,7 +79,7 @@ export default function New({ onSuccess, onError, onCreated }) {
         <form onSubmit={handleSubmit} className={styles.form}>
           <div className={styles.inputGroup}>
             <label className={styles.label}>
-              <FontAwesomeIcon icon={faEnvelope} className={styles.labelIcon} />
+              <span className={styles.labelIcon}>✉️</span>
               Email Address
             </label>
             <div className={styles.inputWrapper}>
@@ -104,7 +98,7 @@ export default function New({ onSuccess, onError, onCreated }) {
 
           <div className={styles.inputGroup}>
             <label className={styles.label}>
-              <FontAwesomeIcon icon={faLock} className={styles.labelIcon} />
+              <span className={styles.labelIcon}>🔒</span>
               Password
             </label>
             <div className={styles.inputWrapper}>
@@ -126,17 +120,17 @@ export default function New({ onSuccess, onError, onCreated }) {
 
           <div className={styles.inputGroup}>
             <label className={styles.label}>
-              <FontAwesomeIcon icon={faUserTag} className={styles.labelIcon} />
+              <span className={styles.labelIcon}>🎯</span>
               User Role
             </label>
             <div className={styles.selectWrapper}>
               <select className={styles.select} value={role} onChange={(e) => setRole(e.target.value)}>
-                <option value="ASSISTANT">Assistant</option>
-                <option value="IT_SUPPORT">IT Support</option>
-                <option value="CUSTOMER_CARE">Customer Care</option>
-                <option value="MARKETING">Marketing</option>
+                <option value="ASSISTANT">Assistant 👨‍💼</option>
+                <option value="IT_SUPPORT">IT Support 💻</option>
+                <option value="CUSTOMER_CARE">Customer Care 🤝</option>
+                <option value="MARKETING">Marketing 📈</option>
               </select>
-              <FontAwesomeIcon icon={faCaretDown} className={styles.selectArrow} />
+              <span className={styles.selectArrow}>▼</span>
             </div>
             <div className={styles.roleHint}>
               Select appropriate role based on user responsibilities
@@ -147,12 +141,12 @@ export default function New({ onSuccess, onError, onCreated }) {
             <button className={`${styles.btn} ${loading ? styles.loading : ''}`} type="submit" disabled={loading}>
               {loading ? (
                 <>
-                  <FontAwesomeIcon icon={faSpinner} className={styles.spinner} />
+                  <span className={styles.spinner}>⏳</span>
                   Creating User...
                 </>
               ) : (
                 <>
-                  <FontAwesomeIcon icon={faUserPlus} />
+                  <span>🚀</span>
                   Create User Account
                 </>
               )}
