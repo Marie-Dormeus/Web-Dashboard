@@ -1,17 +1,16 @@
-// Add.jsx
+// Add.jsx - Enhanced Design
 "use client";
 import React, { useState, useCallback } from "react";
 import List from "./Add/List";
 import New from "./Add/New";
 import Success from "./Add/Success";
 import Error from "./Add/Error";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faUsers, faUserCircle, faShieldAlt, faUserPlus, faList } from '@fortawesome/free-solid-svg-icons';
 import styles from "@/css/dashboard/superadmin/Add.module.css";
 
 export default function Add({ isSidebarCollapsed }) {
   const [notice, setNotice] = useState(null);
   const [refreshSignal, setRefreshSignal] = useState(0);
+  const [userStats, setUserStats] = useState({ total: 0, active: 0 });
 
   const showSuccess = useCallback((msg) => {
     setNotice({ type: "success", message: msg });
@@ -27,64 +26,88 @@ export default function Add({ isSidebarCollapsed }) {
     setRefreshSignal(prev => prev + 1);
   }, []);
 
+  const handleStatsUpdate = useCallback((stats) => {
+    setUserStats(stats);
+  }, []);
+
   return (
     <div className={`${styles.container} ${isSidebarCollapsed ? styles.expanded : ''}`}>
-      {/* Enhanced Hero Section */}
+      {/* Enhanced Header with Animated Stats */}
       <div className={styles.heroSection}>
         <div className={styles.heroBackground}></div>
         <div className={styles.heroContent}>
-          <div className={styles.heroIcon}>
-            <FontAwesomeIcon icon={faUsers} />
-          </div>
           <div className={styles.heroText}>
-            <h1 className={styles.header}>User Management</h1>
-            <p className={styles.subheader}>
-              Create and manage user accounts with different roles and permissions
-            </p>
-          </div>
-        </div>
-        
-        <div className={styles.heroStats}>
-          <div className={styles.stat}>
-            <div className={styles.statIcon}>
-              <FontAwesomeIcon icon={faUserPlus} />
+            <div className={styles.titleGroup}>
+              <div className={styles.titleIcon}>👥</div>
+              <div>
+                <h1 className={styles.title}>User Management</h1>
+                <p className={styles.subtitle}>
+                  Create and manage team members with precision and ease
+                </p>
+              </div>
             </div>
-            <div className={styles.statNumber}>Create</div>
-            <div className={styles.statLabel}>New Users</div>
-          </div>
-          <div className={styles.stat}>
-            <div className={styles.statIcon}>
-              <FontAwesomeIcon icon={faList} />
+            
+            <div className={styles.statsContainer}>
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>📊</div>
+                <div className={styles.statContent}>
+                  <div className={styles.statNumber}>{userStats.total}</div>
+                  <div className={styles.statLabel}>Total Users</div>
+                </div>
+                <div className={styles.statWave}></div>
+              </div>
+              
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>✅</div>
+                <div className={styles.statContent}>
+                  <div className={styles.statNumber}>{userStats.active}</div>
+                  <div className={styles.statLabel}>Active Users</div>
+                </div>
+                <div className={styles.statWave}></div>
+              </div>
+              
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>❄</div>
+                <div className={styles.statContent}>
+                  <div className={styles.statNumber}>{userStats.total - userStats.active}</div>
+                  <div className={styles.statLabel}>Inactive</div>
+                </div>
+                <div className={styles.statWave}></div>
+              </div>
             </div>
-            <div className={styles.statNumber}>Manage</div>
-            <div className={styles.statLabel}>All Users</div>
-          </div>
-          <div className={styles.stat}>
-            <div className={styles.statIcon}>
-              <FontAwesomeIcon icon={faShieldAlt} />
-            </div>
-            <div className={styles.statNumber}>Secure</div>
-            <div className={styles.statLabel}>Admin Control</div>
           </div>
         </div>
       </div>
 
-      {/* Enhanced Grid Layout */}
-      <div className={styles.grid}>
-        <div className={styles.col}>
-          <div className={styles.cardHeader}>
-            <FontAwesomeIcon icon={faUserPlus} className={styles.cardIcon} />
-            <h3>Create User</h3>
+      {/* Main Content Grid */}
+      <div className={styles.mainGrid}>
+        <div className={styles.createSection}>
+          <div className={styles.sectionCard}>
+            <div className={styles.cardHeader}>
+              <div className={styles.cardIcon}>✨</div>
+              <h3>Create New User</h3>
+            </div>
+            <New 
+              onSuccess={showSuccess} 
+              onError={showError} 
+              onCreated={handleUserCreated} 
+            />
           </div>
-          <New onSuccess={showSuccess} onError={showError} onCreated={handleUserCreated} />
         </div>
         
-        <div className={styles.col}>
-          <div className={styles.cardHeader}>
-            <FontAwesomeIcon icon={faList} className={styles.cardIcon} />
-            <h3>User List</h3>
+        <div className={styles.listSection}>
+          <div className={styles.sectionCard}>
+            <div className={styles.cardHeader}>
+              <div className={styles.cardIcon}>📋</div>
+              <h3>User Directory</h3>
+            </div>
+            <List 
+              onSuccess={showSuccess} 
+              onError={showError} 
+              refreshSignal={refreshSignal}
+              onStatsUpdate={handleStatsUpdate}
+            />
           </div>
-          <List onSuccess={showSuccess} onError={showError} refreshSignal={refreshSignal} />
         </div>
       </div>
 

@@ -15,7 +15,7 @@ export default function Revenue() {
       if (!ok) return;
 
       try {
-        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080';
+        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
         const res = await fetchWithAuth(`${apiBase}/api/finance/revenue-metrics`, { method: 'GET' });
         if (!res.ok) {
           console.error("Failed to fetch revenue metrics");

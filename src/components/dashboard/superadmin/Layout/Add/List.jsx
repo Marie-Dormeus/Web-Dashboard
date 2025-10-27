@@ -1,33 +1,18 @@
-// List.jsx
+// List.jsx - Enhanced Design
 "use client";
 import React, { useEffect, useState, useCallback } from "react";
 import { useAuth } from "@/context/AuthContext";
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faListUl, 
-  faUser, 
-  faUserTag, 
-  faCircle, 
-  faPlay, 
-  faPause, 
-  faTrash, 
-  faSpinner,
-  faShieldAlt,
-  faUsersSlash,
-  faCog,
-  faSearch,
-  faFilter
-} from '@fortawesome/free-solid-svg-icons';
 import styles from "@/css/dashboard/superadmin/List.module.css";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
-export default function List({ onSuccess, onError, refreshSignal }) {
+export default function List({ onSuccess, onError, refreshSignal, onStatsUpdate }) {
   const { fetchWithAuth, user } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
+  const [roleFilter, setRoleFilter] = useState("ALL");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -40,34 +25,41 @@ export default function List({ onSuccess, onError, refreshSignal }) {
 
       if (!res.ok) throw new Error(data.error || res.statusText || "Failed to fetch users");
 
-      setUsers(Array.isArray(data) ? data : []);
+      const usersArray = Array.isArray(data) ? data : [];
+      setUsers(usersArray);
+      
+      const total = usersArray.length;
+      const active = usersArray.filter(u => u.active).length;
+      onStatsUpdate?.({ total, active });
     } catch (err) {
       onError?.(err.message || "Failed to load users");
     } finally {
       setLoading(false);
     }
-  }, [fetchWithAuth, onError]);
+  }, [fetchWithAuth, onError, onStatsUpdate]);
 
   useEffect(() => {
     load();
   }, [load, refreshSignal]);
 
-  // Fixed search filter - safely handle different ID types
   const filteredUsers = users.filter(user => {
     const searchLower = searchTerm.toLowerCase();
     const matchesSearch = 
       user.email.toLowerCase().includes(searchLower) ||
-      String(user.id).toLowerCase().includes(searchLower) || // Convert to string first
+      String(user.id).toLowerCase().includes(searchLower) ||
       (user.role && user.role.toLowerCase().includes(searchLower));
     
     const matchesStatus = statusFilter === "ALL" || 
                          (statusFilter === "ACTIVE" && user.active) ||
                          (statusFilter === "INACTIVE" && !user.active);
-    return matchesSearch && matchesStatus;
+    
+    const matchesRole = roleFilter === "ALL" || user.role === roleFilter;
+    
+    return matchesSearch && matchesStatus && matchesRole;
   });
 
   async function handleDelete(id, email) {
-    if (!confirm(`Are you sure you want to delete user "${email}"? This action cannot be undone.`)) return;
+    if (!confirm(`🗑️ Are you sure you want to delete user "${email}"? This action cannot be undone.`)) return;
     try {
       const url = `${API_BASE}/api/admin/users/${id}`;
       const res = await fetchWithAuth(url, { method: "DELETE" });
@@ -78,7 +70,8 @@ export default function List({ onSuccess, onError, refreshSignal }) {
       if (!res.ok) throw new Error(data.error || res.statusText || "Delete failed");
 
       setUsers((prev) => prev.filter((u) => u.id !== id));
-      onSuccess?.(`User "${email}" deleted successfully`);
+      onSuccess?.(`✅ User "${email}" deleted successfully`);
+      load();
     } catch (err) {
       onError?.(err.message || "Delete failed");
     }
@@ -97,7 +90,8 @@ export default function List({ onSuccess, onError, refreshSignal }) {
       setUsers((prev) =>
         prev.map((u) => (u.id === id ? { ...u, active: data.active ?? makeActive } : u))
       );
-      onSuccess?.(`User "${email}" ${makeActive ? "activated" : "deactivated"} successfully`);
+      onSuccess?.(`${makeActive ? '✅' : '⏸️'} User "${email}" ${makeActive ? "activated" : "deactivated"} successfully`);
+      load();
     } catch (err) {
       onError?.(err.message || "Operation failed");
     }
@@ -106,12 +100,12 @@ export default function List({ onSuccess, onError, refreshSignal }) {
   if (!user || user.role !== "SUPERADMIN") {
     return (
       <div className={styles.unauthorized}>
-        <div className={styles.unauthorizedIcon}>
-          <FontAwesomeIcon icon={faShieldAlt} />
-        </div>
         <div className={styles.unauthorizedContent}>
-          <h3>Access Restricted</h3>
-          <p>You must be a SUPERADMIN to view users.</p>
+          <div className={styles.unauthorizedIcon}>🚫</div>
+          <div className={styles.unauthorizedText}>
+            <h3>Access Restricted</h3>
+            <p>Superadmin privileges required to view users</p>
+          </div>
         </div>
       </div>
     );
@@ -119,23 +113,11 @@ export default function List({ onSuccess, onError, refreshSignal }) {
 
   return (
     <div className={styles.wrapper}>
-      {/* Enhanced Header with Filters */}
-      <div className={styles.header}>
-        <div className={styles.titleSection}>
-          <div className={styles.iconWrapper}>
-            <FontAwesomeIcon icon={faListUl} />
-          </div>
-          <div>
-            <h3 className={styles.title}>User Management</h3>
-            <p className={styles.subtitle}>
-              {filteredUsers.length} of {users.length} users shown
-            </p>
-          </div>
-        </div>
-        
-        <div className={styles.controls}>
-          <div className={styles.searchWrapper}>
-            <FontAwesomeIcon icon={faSearch} className={styles.searchIcon} />
+      {/* Enhanced Controls */}
+      <div className={styles.controls}>
+        <div className={styles.searchContainer}>
+          <div className={styles.searchBox}>
+            <span className={styles.searchIcon}>🔍</span>
             <input
               type="text"
               placeholder="Search users by email, ID, or role..."
@@ -143,123 +125,147 @@ export default function List({ onSuccess, onError, refreshSignal }) {
               onChange={(e) => setSearchTerm(e.target.value)}
               className={styles.searchInput}
             />
+            {searchTerm && (
+              <button 
+                className={styles.clearSearch}
+                onClick={() => setSearchTerm("")}
+              >
+                ✕
+              </button>
+            )}
           </div>
-          
-          <div className={styles.filterWrapper}>
-            <FontAwesomeIcon icon={faFilter} className={styles.filterIcon} />
+        </div>
+        
+        <div className={styles.filters}>
+          <div className={styles.filterGroup}>
+            <span className={styles.filterIcon}>📊</span>
             <select 
               value={statusFilter} 
               onChange={(e) => setStatusFilter(e.target.value)}
               className={styles.filterSelect}
             >
               <option value="ALL">All Status</option>
-              <option value="ACTIVE">Active Only</option>
-              <option value="INACTIVE">Inactive Only</option>
+              <option value="ACTIVE">✅ Active</option>
+              <option value="INACTIVE">⏸️ Inactive</option>
             </select>
           </div>
           
-          <button className={styles.refreshBtn} onClick={load} disabled={loading}>
-            <FontAwesomeIcon icon={faCog} className={loading ? styles.spinning : ''} />
+          <div className={styles.filterGroup}>
+            <span className={styles.filterIcon}>👥</span>
+            <select 
+              value={roleFilter} 
+              onChange={(e) => setRoleFilter(e.target.value)}
+              className={styles.filterSelect}
+            >
+              <option value="ALL">All Roles</option>
+              <option value="ASSISTANT">👨‍💼 Assistant</option>
+              <option value="IT_SUPPORT">💻 IT Support</option>
+              <option value="CUSTOMER_CARE">🤝 Customer Care</option>
+              <option value="MARKETING">📈 Marketing</option>
+            </select>
+          </div>
+          
+          <button 
+            className={`${styles.refreshButton} ${loading ? styles.loading : ''}`}
+            onClick={load} 
+            disabled={loading}
+          >
+            <span className={styles.refreshIcon}>🔄</span>
             {loading ? 'Refreshing...' : 'Refresh'}
           </button>
         </div>
       </div>
 
+      {/* Users Table */}
       <div className={styles.tableContainer}>
         {loading ? (
           <div className={styles.loadingState}>
-            <FontAwesomeIcon icon={faSpinner} className={styles.spinner} />
-            <span>Loading user data...</span>
-            <p>Please wait while we fetch the latest information</p>
+            <div className={styles.loadingIcon}>⏳</div>
+            <span className={styles.loadingText}>Loading user data...</span>
+            <p className={styles.loadingSubtext}>Please wait while we fetch the latest information</p>
           </div>
         ) : (
           <div className={styles.tableWrapper}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th className={styles.userHeader}>
-                    <FontAwesomeIcon icon={faUser} />
-                    User
-                  </th>
-                  <th className={styles.roleHeader}>
-                    <FontAwesomeIcon icon={faUserTag} />
-                    Role
-                  </th>
-                  <th className={styles.statusHeader}>Status</th>
-                  <th className={styles.actionsHeader}>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredUsers.map((u) => (
-                  <tr key={u.id} className={styles.tableRow}>
-                    <td className={styles.userCell}>
-                      <div className={styles.userAvatar}>
-                        <FontAwesomeIcon icon={faUser} />
-                      </div>
-                      <div className={styles.userInfo}>
-                        <div className={styles.userEmail}>{u.email}</div>
-                        <div className={styles.userId}>ID: {String(u.id)}</div> {/* Safely display ID */}
-                      </div>
-                    </td>
-                    <td>
-                      <span className={`${styles.roleBadge} ${styles[u.role?.toLowerCase()] || styles.assistant}`}>
-                        {u.role?.replace('_', ' ') || 'Unknown'}
-                      </span>
-                    </td>
-                    <td>
-                      <div className={`${styles.status} ${u.active ? styles.active : styles.inactive}`}>
-                        <FontAwesomeIcon 
-                          icon={faCircle} 
-                          className={u.active ? styles.statusActive : styles.statusInactive} 
-                        />
-                        {u.active ? "Active" : "Inactive"}
-                      </div>
-                    </td>
-                    <td className={styles.actions}>
-                      <button
-                        className={`${styles.actionBtn} ${u.active ? styles.deactivate : styles.activate}`}
-                        onClick={() => toggleActive(u.id, !u.active, u.email)}
-                        title={u.active ? "Deactivate User" : "Activate User"}
-                      >
-                        <FontAwesomeIcon icon={u.active ? faPause : faPlay} />
-                        <span>{u.active ? "Deactivate" : "Activate"}</span>
-                      </button>
-                      <button 
-                        className={`${styles.actionBtn} ${styles.delete}`}
-                        onClick={() => handleDelete(u.id, u.email)}
-                        title="Delete User"
-                      >
-                        <FontAwesomeIcon icon={faTrash} />
-                        <span>Delete</span>
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-                {filteredUsers.length === 0 && (
+            {filteredUsers.length > 0 ? (
+              <table className={styles.table}>
+                <thead>
                   <tr>
-                    <td colSpan="4" className={styles.emptyState}>
-                      <div className={styles.emptyIcon}>
-                        <FontAwesomeIcon icon={faUsersSlash} />
-                      </div>
-                      <h4>No Users Found</h4>
-                      <p>
-                        {users.length === 0 
-                          ? "Create your first user to get started with the system" 
-                          : "No users match your current search criteria"}
-                      </p>
-                      {searchTerm && (
-                        <button 
-                          className={styles.clearSearchBtn}
-                          onClick={() => setSearchTerm("")}
-                        >
-                          Clear Search
-                        </button>
-                      )}
-                    </td>
+                    <th className={styles.tableHeader}>User</th>
+                    <th className={styles.tableHeader}>Role</th>
+                    <th className={styles.tableHeader}>Status</th>
+                    <th className={styles.tableHeader}>Actions</th>
                   </tr>
+                </thead>
+                <tbody>
+                  {filteredUsers.map((u, index) => (
+                    <tr 
+                      key={u.id} 
+                      className={styles.tableRow}
+                      style={{ animationDelay: `${index * 0.1}s` }}
+                    >
+                      <td className={styles.userCell}>
+                        <div className={styles.userAvatar}>
+                          {u.active ? '😊' : '😴'}
+                        </div>
+                        <div className={styles.userInfo}>
+                          <div className={styles.userEmail}>{u.email}</div>
+                          <div className={styles.userId}>ID: {String(u.id)}</div>
+                        </div>
+                      </td>
+                      <td>
+                        <span className={`${styles.roleBadge} ${styles[u.role?.toLowerCase()] || styles.assistant}`}>
+                          {u.role?.replace('_', ' ') || 'Unknown'}
+                        </span>
+                      </td>
+                      <td>
+                        <div className={`${styles.status} ${u.active ? styles.active : styles.inactive}`}>
+                          <span className={styles.statusIcon}>
+                            {u.active ? '✅' : '⏸️'}
+                          </span>
+                          {u.active ? "Active" : "Inactive"}
+                        </div>
+                      </td>
+                      <td className={styles.actions}>
+                        <button
+                          className={`${styles.actionButton} ${u.active ? styles.deactivate : styles.activate}`}
+                          onClick={() => toggleActive(u.id, !u.active, u.email)}
+                          title={u.active ? "Deactivate User" : "Activate User"}
+                        >
+                          <span className={styles.actionIcon}>
+                            {u.active ? '⏸️' : '▶️'}
+                          </span>
+                        </button>
+                        <button 
+                          className={`${styles.actionButton} ${styles.delete}`}
+                          onClick={() => handleDelete(u.id, u.email)}
+                          title="Delete User"
+                        >
+                          <span className={styles.actionIcon}>🗑️</span>
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <div className={styles.emptyState}>
+                <div className={styles.emptyIcon}>📭</div>
+                <h4 className={styles.emptyTitle}>No Users Found</h4>
+                <p className={styles.emptyText}>
+                  {users.length === 0 
+                    ? "Get started by creating your first user" 
+                    : "No users match your current search criteria"}
+                </p>
+                {searchTerm && (
+                  <button 
+                    className={styles.clearButton}
+                    onClick={() => setSearchTerm("")}
+                  >
+                    🔄 Clear Search
+                  </button>
                 )}
-              </tbody>
-            </table>
+              </div>
+            )}
           </div>
         )}
       </div>

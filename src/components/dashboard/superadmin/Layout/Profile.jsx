@@ -21,7 +21,9 @@ export default function Profile({ sidebarContent, mainContent }) {
 
       <section className={styles.mainWrapper}>
         <Navbar/>
-        <Add isSidebarCollapsed={isSidebarCollapsed}>{mainContent}</Add>
+        <div className={styles.contentWrapper}>
+          <Add isSidebarCollapsed={isSidebarCollapsed}>{mainContent}</Add>
+        </div>
       </section>
     </div>
   );

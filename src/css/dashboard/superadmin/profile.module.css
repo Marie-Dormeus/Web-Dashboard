@@ -1,13 +1,43 @@
+/* profile.module.css */
 .holder {
   display: flex;
   gap: 0px;
   align-items: stretch;
   width: 100%;
-  height: 100%;
+  height: 100vh;
   padding: 0px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
   box-sizing: border-box;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+
+.holder::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.holder::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    linear-gradient(45deg, transparent 65%, rgba(99, 102, 241, 0.03) 100%),
+    linear-gradient(135deg, rgba(6, 182, 212, 0.02) 0%, transparent 35%);
+  pointer-events: none;
 }
 
 .sidebarWrapper {
@@ -16,46 +46,63 @@
   min-width: 200px;
   display: flex;
   align-items: stretch;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  z-index: 10;
 }
 
-/* When sidebar is collapsed */
 .holder.sidebarCollapsed .sidebarWrapper {
   flex: 0 0 80px;
   max-width: 80px;
   min-width: 80px;
 }
 
-/* Right column wrapper grows to fill remaining space */
 .mainWrapper {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
+  flex-direction: column;
   align-items: stretch;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  z-index: 5;
 }
 
-/* Expanded main content when sidebar is collapsed */
+.contentWrapper {
+  flex: 1;
+  overflow: auto;
+  padding: 0;
+}
+
 .holder.sidebarCollapsed .mainWrapper {
   flex: 1 1 calc(100% - 80px);
   margin-left: 0;
 }
 
-/* Small responsive behavior */
-@media (max-width: 720px) {
+@media (max-width: 768px) {
   .holder {
     flex-direction: column;
-    margin-top: 40px;
-    gap: 12px;
+    margin-top: 0;
+    gap: 0;
+    height: auto;
+    min-height: 100vh;
   }
+  
   .sidebarWrapper {
     width: 100%;
     flex: 0 0 auto;
     max-width: none;
     min-width: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    height: 60px;
   }
+  
   .mainWrapper {
     width: 100%;
+    margin-top: 60px;
   }
   
   .holder.sidebarCollapsed .sidebarWrapper {
@@ -65,5 +112,15 @@
   
   .holder.sidebarCollapsed .mainWrapper {
     flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebarWrapper {
+    height: 50px;
+  }
+  
+  .mainWrapper {
+    margin-top: 50px;
   }
 }

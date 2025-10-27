@@ -43,7 +43,7 @@ export default function C2B() {
       if (!ok) return;
 
       try {
-        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080';
+        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
         const q = new URLSearchParams();
         q.set('filter', selectedFilter || '');
         q.set('limit', String(limit));
@@ -72,7 +72,7 @@ export default function C2B() {
       const ok = await refreshAccessToken();
       if (!ok) return;
       try {
-        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080';
+        const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL;
         const res = await fetchWithAuth(`${apiBase}/api/finance/transactions-summary`, { method: 'GET' });
         if (!res.ok) return;
         const s = await res.json();
