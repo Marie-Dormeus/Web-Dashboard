@@ -60,7 +60,7 @@ jobs:
             cd $NEW_RELEASE
             npm ci --omit=dev
 
-            echo "==> Building Next.js app"
+            echo "==> Building fyndr Next.js app"
             npm run build
 
             echo "==> Updating symlink"
