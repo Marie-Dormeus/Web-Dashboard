@@ -49,6 +49,7 @@ export default function New({ onSuccess, onError, onCreated }) {
     setLoading(true);
 
     try {
+      // Ensure token exists / is valid before making request
       const ok = await refreshAccessToken();
       if (!ok) {
         setLoading(false);

@@ -7,7 +7,7 @@ import styles from "@/css/dashboard/superadmin/List.module.css";
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
 
 export default function List({ onSuccess, onError, refreshSignal, onStatsUpdate }) {
-  const { fetchWithAuth, user } = useAuth();
+  const { fetchWithAuth, user, refreshAccessToken } = useAuth();
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
@@ -16,7 +16,18 @@ export default function List({ onSuccess, onError, refreshSignal, onStatsUpdate 
 
   const load = useCallback(async () => {
     setLoading(true);
+
     try {
+      // Ensure token exists / is valid before making request
+      const ok = await refreshAccessToken();
+      if (!ok) {
+        // No valid token: clear state and bail out
+        setUsers([]);
+        onStatsUpdate?.({ total: 0, active: 0 });
+        setLoading(false);
+        return;
+      }
+
       const url = `${API_BASE}/api/admin/users`;
       const res = await fetchWithAuth(url, { method: "GET" });
 
@@ -36,7 +47,7 @@ export default function List({ onSuccess, onError, refreshSignal, onStatsUpdate 
     } finally {
       setLoading(false);
     }
-  }, [fetchWithAuth, onError, onStatsUpdate]);
+  }, [fetchWithAuth, onError, onStatsUpdate, refreshAccessToken]);
 
   useEffect(() => {
     load();
@@ -60,7 +71,16 @@ export default function List({ onSuccess, onError, refreshSignal, onStatsUpdate 
 
   async function handleDelete(id, email) {
     if (!confirm(`🗑️ Are you sure you want to delete user "${email}"? This action cannot be undone.`)) return;
+
+    setLoading(true);
     try {
+      const ok = await refreshAccessToken();
+      if (!ok) {
+        setLoading(false);
+        onError?.("Authentication required. Please sign in again.");
+        return;
+      }
+
       const url = `${API_BASE}/api/admin/users/${id}`;
       const res = await fetchWithAuth(url, { method: "DELETE" });
 
@@ -71,14 +91,25 @@ export default function List({ onSuccess, onError, refreshSignal, onStatsUpdate 
 
       setUsers((prev) => prev.filter((u) => u.id !== id));
       onSuccess?.(`✅ User "${email}" deleted successfully`);
-      load();
+      // reload stats and list
+      await load();
     } catch (err) {
       onError?.(err.message || "Delete failed");
+    } finally {
+      setLoading(false);
     }
   }
 
   async function toggleActive(id, makeActive, email) {
+    setLoading(true);
     try {
+      const ok = await refreshAccessToken();
+      if (!ok) {
+        setLoading(false);
+        onError?.("Authentication required. Please sign in again.");
+        return;
+      }
+
       const url = `${API_BASE}/api/admin/users/${id}/${makeActive ? "activate" : "deactivate"}`;
       const res = await fetchWithAuth(url, { method: "POST" });
 
@@ -91,9 +122,12 @@ export default function List({ onSuccess, onError, refreshSignal, onStatsUpdate 
         prev.map((u) => (u.id === id ? { ...u, active: data.active ?? makeActive } : u))
       );
       onSuccess?.(`${makeActive ? '✅' : '⏸️'} User "${email}" ${makeActive ? "activated" : "deactivated"} successfully`);
-      load();
+      // refresh stats/list
+      await load();
     } catch (err) {
       onError?.(err.message || "Operation failed");
+    } finally {
+      setLoading(false);
     }
   }
 
