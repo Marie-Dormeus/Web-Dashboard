@@ -1,4 +1,4 @@
-// Add.jsx
+// Add.jsx - Enhanced Design
 "use client";
 import React, { useState, useCallback } from "react";
 import List from "./Add/List";
@@ -10,6 +10,7 @@ import styles from "@/css/dashboard/superadmin/Add.module.css";
 export default function Add({ isSidebarCollapsed }) {
   const [notice, setNotice] = useState(null);
   const [refreshSignal, setRefreshSignal] = useState(0);
+  const [userStats, setUserStats] = useState({ total: 0, active: 0 });
 
   const showSuccess = useCallback((msg) => {
     setNotice({ type: "success", message: msg });
@@ -25,74 +26,88 @@ export default function Add({ isSidebarCollapsed }) {
     setRefreshSignal(prev => prev + 1);
   }, []);
 
+  const handleStatsUpdate = useCallback((stats) => {
+    setUserStats(stats);
+  }, []);
+
   return (
     <div className={`${styles.container} ${isSidebarCollapsed ? styles.expanded : ''}`}>
-      {/* Premium Hero Section */}
+      {/* Enhanced Header with Animated Stats */}
       <div className={styles.heroSection}>
+        <div className={styles.heroBackground}></div>
         <div className={styles.heroContent}>
-          <div className={styles.heroIconWrapper}>
-            <div className={styles.heroIcon}>👥</div>
-            <div className={styles.iconGlow}></div>
-          </div>
           <div className={styles.heroText}>
-            <h1 className={styles.header}>
-              User Management
-              <span className={styles.sparkle}> ✨</span>
-            </h1>
-            <p className={styles.subheader}>
-              Create and manage user accounts with precision and control across your organization
-            </p>
-          </div>
-        </div>
-        
-        <div className={styles.heroStats}>
-          <div className={styles.stat}>
-            <div className={styles.statIcon}>👤</div>
-            <div className={styles.statNumber}>Create</div>
-            <div className={styles.statLabel}>New Users</div>
-            <div className={styles.statHoverEffect}></div>
-          </div>
-          <div className={styles.stat}>
-            <div className={styles.statIcon}>📊</div>
-            <div className={styles.statNumber}>Manage</div>
-            <div className={styles.statLabel}>All Users</div>
-            <div className={styles.statHoverEffect}></div>
-          </div>
-          <div className={styles.stat}>
-            <div className={styles.statIcon}>🛡️</div>
-            <div className={styles.statNumber}>Secure</div>
-            <div className={styles.statLabel}>Admin Control</div>
-            <div className={styles.statHoverEffect}></div>
+            <div className={styles.titleGroup}>
+              <div className={styles.titleIcon}>👥</div>
+              <div>
+                <h1 className={styles.title}>User Management</h1>
+                <p className={styles.subtitle}>
+                  Create and manage team members with precision and ease
+                </p>
+              </div>
+            </div>
+            
+            <div className={styles.statsContainer}>
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>📊</div>
+                <div className={styles.statContent}>
+                  <div className={styles.statNumber}>{userStats.total}</div>
+                  <div className={styles.statLabel}>Total Users</div>
+                </div>
+                <div className={styles.statWave}></div>
+              </div>
+              
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>✅</div>
+                <div className={styles.statContent}>
+                  <div className={styles.statNumber}>{userStats.active}</div>
+                  <div className={styles.statLabel}>Active Users</div>
+                </div>
+                <div className={styles.statWave}></div>
+              </div>
+              
+              <div className={styles.statCard}>
+                <div className={styles.statIcon}>❄</div>
+                <div className={styles.statContent}>
+                  <div className={styles.statNumber}>{userStats.total - userStats.active}</div>
+                  <div className={styles.statLabel}>Inactive</div>
+                </div>
+                <div className={styles.statWave}></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Premium Grid Layout */}
-      <div className={styles.grid}>
-        <div className={styles.col}>
-          <div className={styles.cardHeader}>
-            <div className={styles.cardIconWrapper}>
-              <span className={styles.cardIcon}>➕</span>
-            </div>
-            <div>
+      {/* Main Content Grid */}
+      <div className={styles.mainGrid}>
+        <div className={styles.createSection}>
+          <div className={styles.sectionCard}>
+            <div className={styles.cardHeader}>
+              <div className={styles.cardIcon}>✨</div>
               <h3>Create New User</h3>
-              <p>Add new team members to the system</p>
             </div>
+            <New 
+              onSuccess={showSuccess} 
+              onError={showError} 
+              onCreated={handleUserCreated} 
+            />
           </div>
-          <New onSuccess={showSuccess} onError={showError} onCreated={handleUserCreated} />
         </div>
         
-        <div className={styles.col}>
-          <div className={styles.cardHeader}>
-            <div className={styles.cardIconWrapper}>
-              <span className={styles.cardIcon}>📋</span>
-            </div>
-            <div>
+        <div className={styles.listSection}>
+          <div className={styles.sectionCard}>
+            <div className={styles.cardHeader}>
+              <div className={styles.cardIcon}>📋</div>
               <h3>User Directory</h3>
-              <p>Manage existing users and permissions</p>
             </div>
+            <List 
+              onSuccess={showSuccess} 
+              onError={showError} 
+              refreshSignal={refreshSignal}
+              onStatsUpdate={handleStatsUpdate}
+            />
           </div>
-          <List onSuccess={showSuccess} onError={showError} refreshSignal={refreshSignal} />
         </div>
       </div>
 
