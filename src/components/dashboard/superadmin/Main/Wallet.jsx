@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCoins, faArrowUp, faArrowDown } from '@fortawesome/free-solid-svg-icons';
+import { faCoins, faHourglassHalf, faArrowUp, faArrowDown } from '@fortawesome/free-solid-svg-icons';
 import styles from "@/css/dashboard/superadmin/wallet.module.css";
 import { useAuth } from "@/context/AuthContext";
 
@@ -10,9 +10,17 @@ const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export default function Wallet({ isSidebarCollapsed }) {
   const { fetchWithAuth } = useAuth();
-  const [total, setTotal] = useState(null);
-  const [percent, setPercent] = useState(null);
-  const [trend, setTrend] = useState("neutral"); // "increase" | "neutral" | "decrease"
+
+  // totals
+  const [totalActual, setTotalActual] = useState(null);
+  const [totalPending, setTotalPending] = useState(null);
+
+  // percent & trend for each
+  const [percentActual, setPercentActual] = useState(null);
+  const [percentPending, setPercentPending] = useState(null);
+  const [trendActual, setTrendActual] = useState("neutral"); // "increase" | "neutral" | "decrease"
+  const [trendPending, setTrendPending] = useState("neutral");
+
   const [loading, setLoading] = useState(false);
 
   const REFRESH_MS = 30 * 1000;
@@ -51,9 +59,13 @@ export default function Wallet({ isSidebarCollapsed }) {
       const json = await res.json();
       if (!isMountedRef.current) return;
 
-      setTotal(Number(json.total ?? 0));
-      setPercent(Number(json.percent ?? 0));
-      setTrend(json.trend ?? "neutral");
+      // backend returns keys: totalActual, totalPending, percentActual, percentPending, trendActual, trendPending
+      setTotalActual(Number(json.totalActual ?? 0));
+      setTotalPending(Number(json.totalPending ?? 0));
+      setPercentActual(Number(json.percentActual ?? 0));
+      setPercentPending(Number(json.percentPending ?? 0));
+      setTrendActual(json.trendActual ?? "neutral");
+      setTrendPending(json.trendPending ?? "neutral");
 
       isInitialRef.current = false;
     } catch (e) {
@@ -81,21 +93,35 @@ export default function Wallet({ isSidebarCollapsed }) {
     };
   }, [fetchSummary]);
 
-  const formattedTotal = total == null ? (loading ? "..." : "—") : total.toLocaleString();
-  const absPercent = Math.abs(percent ?? 0);
-  const progressWidth = `${Math.min(100, Math.round(absPercent))}%`;
+  const formattedTotalActual = totalActual == null ? (loading ? "..." : "—") : totalActual.toLocaleString();
+  const formattedTotalPending = totalPending == null ? (loading ? "..." : "—") : totalPending.toLocaleString();
 
-  // determine icon and styles based on trend
-  const isIncrease = trend === "increase";
-  const isDecrease = trend === "decrease";
+  const absPercentActual = Math.abs(percentActual ?? 0);
+  const absPercentPending = Math.abs(percentPending ?? 0);
 
-  const trendIndicatorStyle = isDecrease
+  const progressWidthActual = `${Math.min(100, Math.round(absPercentActual))}%`;
+  const progressWidthPending = `${Math.min(100, Math.round(absPercentPending))}%`;
+
+  const isIncreaseActual = trendActual === "increase";
+  const isDecreaseActual = trendActual === "decrease";
+  const isIncreasePending = trendPending === "increase";
+  const isDecreasePending = trendPending === "decrease";
+
+  const trendIndicatorStyleActual = isDecreaseActual
     ? { background: "linear-gradient(135deg,#e53935,#ef5350)", boxShadow: "0 2px 8px rgba(229,57,53,0.28)" }
-    : undefined; // default CSS green/goldenrod will apply (your CSS currently uses green gradient; you may want to keep goldenrod theme)
+    : undefined;
 
-  const progressFillStyle = isDecrease
-    ? { width: progressWidth, background: "#e53935" } // red for decrease
-    : { width: progressWidth, background: undefined }; // let CSS goldenrod handle it for increase/neutral
+  const trendIndicatorStylePending = isDecreasePending
+    ? { background: "linear-gradient(135deg,#e53935,#ef5350)", boxShadow: "0 2px 8px rgba(229,57,53,0.28)" }
+    : undefined;
+
+  const progressFillStyleActual = isDecreaseActual
+    ? { width: progressWidthActual, background: "#e53935" }
+    : { width: progressWidthActual, background: undefined };
+
+  const progressFillStylePending = isDecreasePending
+    ? { width: progressWidthPending, background: "#e53935" }
+    : { width: progressWidthPending, background: undefined };
 
   return (
     <div className={`${styles.metricCard} ${isSidebarCollapsed ? styles.expanded : ''}`}>
@@ -105,23 +131,53 @@ export default function Wallet({ isSidebarCollapsed }) {
           <div className={styles.iconContainer}>
             <FontAwesomeIcon icon={faCoins} className={styles.icon} />
           </div>
-          <h3 className={styles.cardTitle}>Coin</h3>
+          <h3 className={styles.cardTitle}>Coin Summary</h3>
         </div>
+
         <div className={styles.cardBody}>
-          <div className={styles.metricValue}>{formattedTotal}</div>
-          <div className={styles.metricTrend}>
-            <div className={styles.trendIndicator} style={trendIndicatorStyle}>
-              <FontAwesomeIcon icon={isDecrease ? faArrowDown : faArrowUp} className={styles.trendIcon} />
-              <span className={styles.trendValue}>
-                {percent == null ? "—" : `${absPercent.toFixed(2)}%`}
-              </span>
+          {/* Two-column layout inside the card body: Actual (left) | Pending (right) */}
+          <div className={styles.multiMetrics}>
+            <div className={styles.metricBlock}>
+              <div className={styles.metricLabel}>Actual coins</div>
+              <div className={styles.metricValue}>{formattedTotalActual}</div>
+
+              <div className={styles.metricTrend}>
+                <div className={styles.trendIndicator} style={trendIndicatorStyleActual}>
+                  <FontAwesomeIcon icon={isDecreaseActual ? faArrowDown : faArrowUp} className={styles.trendIcon} />
+                  <span className={styles.trendValue}>
+                    {percentActual == null ? "—" : `${absPercentActual.toFixed(2)}%`}
+                  </span>
+                </div>
+              </div>
             </div>
-            <span className={styles.trendLabel}>from last week</span>
+
+            <div className={styles.metricBlock}>
+              <div className={styles.metricLabel}>Pending coins</div>
+              <div className={styles.pendingValue}>
+                 {formattedTotalPending}
+              </div>
+
+              <div className={styles.metricTrend}>
+                <div className={styles.trendIndicatorSmall} style={trendIndicatorStylePending}>
+                  <FontAwesomeIcon icon={isDecreasePending ? faArrowDown : faArrowUp} className={styles.trendIcon} />
+                  <span className={styles.trendValueSmall}>
+                    {percentPending == null ? "—" : `${absPercentPending.toFixed(2)}%`}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
+
         <div className={styles.cardFooter}>
-          <div className={styles.progressBar}>
-            <div className={styles.progressFill} style={progressFillStyle}></div>
+          {/* Two tiny progress bars indicating percent magnitude for both metrics */}
+          <div className={styles.dualProgress}>
+            <div className={styles.progressBarSmall}>
+              <div className={styles.progressFill} style={progressFillStyleActual}></div>
+            </div>
+            <div className={styles.progressBarSmall}>
+              <div className={styles.progressFill} style={progressFillStylePending}></div>
+            </div>
           </div>
         </div>
       </div>

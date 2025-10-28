@@ -1,0 +1,208 @@
+/* info.module.css */
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 40px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  border: 2px dashed #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.placeholder:hover {
+  border-color: #667eea;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+}
+
+.placeholderIcon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.placeholder h3 {
+  margin: 0 0 12px 0;
+  color: #333;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.placeholder p {
+  margin: 0;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.infoCard {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.infoCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.12);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.headerIcon {
+  font-size: 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 2px 4px rgba(102, 126, 234, 0.3));
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  color: #333;
+}
+
+.fieldsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.field {
+  background: #f8f9ff;
+  padding: 16px;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+}
+
+.field:hover {
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  transform: translateX(4px);
+}
+
+.fieldHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.fieldIcon {
+  font-size: 16px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  font-weight: 400;
+  color: #667eea;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fieldValue {
+  font-size: 14px;
+  font-weight: 400;
+  color: #333;
+  word-break: break-word;
+}
+
+.bioSection {
+  background: #fff9f5;
+  padding: 20px;
+  border-radius: 12px;
+  border-left: 4px solid #ff9f43;
+}
+
+.bioHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bioIcon {
+  font-size: 18px;
+}
+
+.bioLabel {
+  font-size: 14px;
+  font-weight: 400;
+  color: #ff9f43;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bioContent {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #666;
+  white-space: pre-wrap;
+  max-height: 120px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.bioContent::-webkit-scrollbar {
+  width: 4px;
+}
+
+.bioContent::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 2px;
+}
+
+.bioContent::-webkit-scrollbar-thumb {
+  background: #ff9f43;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .fieldsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .infoCard {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  
+  .field {
+    padding: 14px;
+  }
+  
+  .bioSection {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .placeholder {
+    padding: 40px 24px;
+  }
+  
+  .placeholderIcon {
+    font-size: 48px;
+  }
+  
+  .infoCard {
+    padding: 16px;
+  }
+}

@@ -111,12 +111,32 @@
   margin-bottom: 2rem;
 }
 
+/* layout for two metrics inside the card */
+.multiMetrics {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.metricBlock {
+  flex: 1;
+  min-width: 0;
+}
+
+.metricLabel {
+  font-size: 0.9rem;
+  color: #718096;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
 .metricValue {
-  font-size: 2rem;
+  font-size: 1.6rem;
   font-weight: 400;
   color: #2d3748;
   line-height: 1;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   background: goldenrod;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -128,6 +148,23 @@
   margin-bottom: 1.25rem;
 }
 
+/* pending smaller value style */
+.pendingValue {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: goldenrod;
+  margin-bottom: 0.75rem;
+}
+
+.pendingIcon {
+  font-size: 1rem;
+  color: goldenrod;
+}
+
+/* trend area */
 .metricTrend {
   display: flex;
   align-items: center;
@@ -135,6 +172,20 @@
 }
 
 .trendIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #4caf50, #66bb6a);
+  color: #ffffff;
+  padding: 0.55rem 1rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+  margin-top: 2px;
+}
+
+.trendIndicatorSmall {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -160,6 +211,15 @@
   font-size: 0.9rem;
 }
 
+.trendValue {
+  font-weight: 400;
+}
+
+.trendValueSmall {
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
 .trendLabel {
   font-size: 0.9rem;
   color: #718096;
@@ -179,15 +239,22 @@
   padding-top: 1.25rem;
 }
 
-.progressBar {
-  width: 100%;
+/* dual/smaller progress bars */
+.dualProgress {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.progressBarSmall {
+  width: 50%;
   height: 6px;
   background: rgba(226, 232, 240, 0.6);
   border-radius: 10px;
   overflow: hidden;
 }
 
-.metricCard.expanded .progressBar {
+.metricCard.expanded .progressBarSmall {
   height: 8px;
 }
 
@@ -203,33 +270,38 @@
   .metricCard {
     padding: 1.5rem;
   }
-  
+
   .metricCard.expanded {
     padding: 2rem;
   }
-  
+
+  .multiMetrics {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
   .metricValue {
     font-size: 2.5rem;
   }
-  
+
   .metricCard.expanded .metricValue {
     font-size: 3rem;
   }
-  
+
   .iconContainer {
     width: 50px;
     height: 50px;
   }
-  
+
   .metricCard.expanded .iconContainer {
     width: 60px;
     height: 60px;
   }
-  
+
   .icon {
     font-size: 1.25rem;
   }
-  
+
   .metricCard.expanded .icon {
     font-size: 1.5rem;
   }
