@@ -93,7 +93,7 @@ export default function Matches({ userId }) {
                   <div className={styles.phone}>{m.target_phone}</div>
                   <div className={styles.matchStatus}>
                     <span className={styles.statusDot}></span>
-                    Connected
+                    Matches Initiated
                   </div>
                 </div>
               </div>
