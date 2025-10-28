@@ -1,5 +1,5 @@
-// components/Search/Gallery.jsx
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./Gallery.module.css";
 import { useAuth } from "@/context/AuthContext";
 
@@ -33,6 +33,22 @@ export default function Gallery({ userId }) {
     return () => { mounted = false; };
   }, [userId, refreshAccessToken, fetchWithAuth]);
 
+  // lock scroll while modal open & handle ESC to close
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKey = (e) => {
+      if (e.key === "Escape") setSelectedPhoto(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow || "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [selectedPhoto]);
+
   if (!userId) {
     return (
       <div className={styles.placeholder}>
@@ -54,10 +70,10 @@ export default function Gallery({ userId }) {
           </div>
         </div>
         <div className={styles.actions}>
-          <button className={styles.actionBtn}>
+          <button className={styles.actionBtn} aria-label="Download all">
             <span>📥</span>
           </button>
-          <button className={styles.actionBtn}>
+          <button className={styles.actionBtn} aria-label="Refresh">
             <span>🔄</span>
           </button>
         </div>
@@ -77,14 +93,17 @@ export default function Gallery({ userId }) {
       ) : (
         <div className={styles.grid}>
           {photos.map((p, i) => (
-            <div 
-              className={styles.cell} 
+            <div
+              className={styles.cell}
               key={i}
               onClick={() => setSelectedPhoto(p)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => { if (e.key === "Enter") setSelectedPhoto(p); }}
             >
-              <img 
-                src={`https://app.fyndr.live/uploads/${p.photo_url}`} 
-                alt={`photo-${i}`} 
+              <img
+                src={`https://app.fyndr.live/uploads/${p.photo_url}`}
+                alt={`photo-${i}`}
                 loading="lazy"
               />
               <div className={styles.overlay}>
@@ -95,22 +114,38 @@ export default function Gallery({ userId }) {
         </div>
       )}
 
-      {selectedPhoto && (
-        <div className={styles.modal} onClick={() => setSelectedPhoto(null)}>
-          <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
-            <button 
-              className={styles.closeModal}
-              onClick={() => setSelectedPhoto(null)}
+      {selectedPhoto &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className={styles.modal}
+            onClick={() => setSelectedPhoto(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Image preview"
+          >
+            <div
+              className={styles.modalContent}
+              onClick={(e) => e.stopPropagation()}
             >
-              ✕
-            </button>
-            <img 
-              src={`https://app.fyndr.live/uploads/${selectedPhoto.photo_url}`} 
-              alt="Enlarged view"
-            />
-          </div>
-        </div>
-      )}
+              <button
+                className={styles.closeModal}
+                onClick={() => setSelectedPhoto(null)}
+                aria-label="Close preview"
+              >
+                ✕
+              </button>
+
+              {/* centered contained image */}
+              <img
+                src={`https://app.fyndr.live/uploads/${selectedPhoto.photo_url}`}
+                alt="Enlarged view"
+                draggable={false}
+              />
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

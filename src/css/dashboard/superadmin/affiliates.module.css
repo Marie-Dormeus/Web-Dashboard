@@ -1,0 +1,88 @@
+/* affiliates.module.css */
+.holder {
+  display: flex;
+  gap: 0px;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 0px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-sizing: border-box;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.holder::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.sidebarWrapper {
+  flex: 0 0 280px;
+  max-width: 320px;
+  min-width: 200px;
+  display: flex;
+  align-items: stretch;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  z-index: 10;
+}
+
+/* When sidebar is collapsed */
+.holder.sidebarCollapsed .sidebarWrapper {
+  flex: 0 0 80px;
+  max-width: 80px;
+  min-width: 80px;
+}
+
+/* Right column wrapper grows to fill remaining space */
+.mainWrapper {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  z-index: 1;
+}
+
+/* Expanded main content when sidebar is collapsed */
+.holder.sidebarCollapsed .mainWrapper {
+  flex: 1 1 calc(100% - 80px);
+  margin-left: 0;
+}
+
+/* Small responsive behavior */
+@media (max-width: 720px) {
+  .holder {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sidebarWrapper {
+    width: 100%;
+    flex: 0 0 auto;
+    max-width: none;
+    min-width: 0;
+  }
+  .mainWrapper {
+    width: 100%;
+  }
+  
+  .holder.sidebarCollapsed .sidebarWrapper {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+  
+  .holder.sidebarCollapsed .mainWrapper {
+    flex: 1 1 auto;
+  }
+}

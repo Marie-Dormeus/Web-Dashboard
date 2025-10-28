@@ -1,0 +1,300 @@
+/* affiliate.module.css */
+.affiliatesContainer {
+  background: transparent;
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: 28px;
+  margin: 20px;
+  animation: slideUp 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+
+.affiliatesContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.4), transparent);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 400;
+  color: #764ba2;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+  background-color: white;
+  padding: 15px 20px;
+  border-radius: 15px;
+}
+
+.titleIcon {
+  font-size: 36px;
+  filter: grayscale(0.3);
+}
+
+@keyframes titleGlow {
+  from {
+    filter: hue-rotate(0deg);
+  }
+  to {
+    filter: hue-rotate(10deg);
+  }
+}
+
+.filterSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.periodSelect {
+  padding: 14px 20px;
+  border: 2px solid #e2e8f0;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  font-weight: 400;
+  color: #4a5568;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  min-width: 180px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.periodSelect:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 
+    0 0 0 4px rgba(102, 126, 234, 0.15),
+    0 4px 20px rgba(102, 126, 234, 0.2);
+  transform: translateY(-2px);
+}
+
+.periodSelect:hover {
+  border-color: #a3bffa;
+  transform: translateY(-1px);
+}
+
+.summaryCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.card {
+  border-radius: 20px;
+  padding: 32px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  min-height: 140px;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.25),
+    0 0 80px rgba(102, 126, 234, 0.15);
+}
+
+.cardPrimary {
+  background: #764ba2;
+}
+
+.cardSecondary {
+  background: #f5576c;
+}
+
+.cardIcon {
+  background: rgba(24, 3, 74, 0.169);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.card:hover .cardIcon {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.icon {
+  font-size: 28px;
+  transition: transform 0.3s ease;
+}
+
+.cardContent {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.cardTitle {
+  font-size: 15px;
+  font-weight: 400;
+  margin: 0 0 12px 0;
+  opacity: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cardValue {
+  font-size: 36px;
+  font-weight: 400;
+  margin: 0 0 8px 0;
+  line-height: 1;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cardSubtitle {
+  font-size: 13px;
+  opacity: 0.9;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trendIcon {
+  font-size: 14px;
+}
+
+.cardGlow {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card:hover .cardGlow {
+  opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .affiliatesContainer {
+    margin: 16px;
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 28px;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .filterSection {
+    justify-content: center;
+  }
+
+  .summaryCards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 24px;
+  }
+
+  .cardValue {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .affiliatesContainer {
+    margin: 12px;
+    padding: 20px;
+  }
+
+  .card {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .cardIcon {
+    padding: 16px;
+  }
+
+  .icon {
+    font-size: 24px;
+  }
+
+  .cardValue {
+    font-size: 28px;
+  }
+}
