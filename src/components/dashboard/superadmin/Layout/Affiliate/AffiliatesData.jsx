@@ -11,10 +11,23 @@ export default function AffiliatesData({ filter }) {
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(false);
 
+  // search state
+  const [search, setSearch] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+
   useEffect(() => {
     // whenever filter changes reset page to 1
     setCurrentPage(1);
   }, [filter]);
+
+  // debounce search input (300ms)
+  useEffect(() => {
+    const t = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+      setCurrentPage(1); // reset page when search changes
+    }, 300);
+    return () => clearTimeout(t);
+  }, [search]);
 
   useEffect(() => {
     let mounted = true;
@@ -27,7 +40,10 @@ export default function AffiliatesData({ filter }) {
       }
       try {
         const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080';
-        const url = `${API_BASE}/api/affiliate/list?filter=${encodeURIComponent(filter)}&page=${currentPage}&size=${size}`;
+        let url = `${API_BASE}/api/affiliate/list?filter=${encodeURIComponent(filter)}&page=${currentPage}&size=${size}`;
+        if (debouncedSearch && debouncedSearch.length > 0) {
+          url += `&phone=${encodeURIComponent(debouncedSearch)}`;
+        }
         const res = await fetchWithAuth(url, { method: 'GET' });
         if (!res.ok) {
           setLoading(false);
@@ -35,6 +51,7 @@ export default function AffiliatesData({ filter }) {
         }
         const data = await res.json();
         if (!mounted) return;
+        // backend returns rows with fields matching AffiliateRow (id, userId, username, phoneNumber, actualCoins, pendingCommission, createdAt)
         setRows(data.rows || []);
         setTotal(data.total || 0);
       } catch (err) {
@@ -45,13 +62,12 @@ export default function AffiliatesData({ filter }) {
     };
     load();
     return () => { mounted = false; };
-  }, [filter, currentPage, size, refreshAccessToken, fetchWithAuth]);
+  }, [filter, currentPage, size, refreshAccessToken, fetchWithAuth, debouncedSearch]);
 
   const totalPages = Math.max(1, Math.ceil(total / size));
 
   const formatDate = (isoInstant) => {
     if (!isoInstant) return '';
-    // createdAt from backend is an ISO string? If backend returns Instant -> JSON will be ISO string
     try {
       const d = new Date(isoInstant);
       return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
@@ -67,13 +83,13 @@ export default function AffiliatesData({ filter }) {
   const exportCsv = () => {
     if (!rows || rows.length === 0) return;
     const csvRows = [];
-    const headers = ['Wallet ID', 'User ID', 'Username', 'Actual Coins', 'Pending Commission', 'Created At'];
+    const headers = ['User ID', 'Username', 'Phone Number', 'Actual Coins', 'Pending Commission', 'Created At'];
     csvRows.push(headers.join(','));
     rows.forEach(r => {
       const row = [
-        r.id,
         r.userId,
         `"${(r.username || '').replace(/"/g, '""')}"`,
+        `"${(r.phoneNumber || '').replace(/"/g, '""')}"`,
         r.actualCoins,
         r.pendingCommission,
         formatDate(r.createdAt)
@@ -84,8 +100,10 @@ export default function AffiliatesData({ filter }) {
     const blob = new Blob([csv], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
+    const safeFilter = (filter || 'all').replace(/\s+/g,'_');
+    const safeSearch = debouncedSearch ? `_${debouncedSearch.replace(/\s+/g,'_')}` : '';
     a.href = url;
-    a.download = `affiliates_${filter.replace(/\s+/g,'_')}_page${currentPage}.csv`;
+    a.download = `affiliates_${safeFilter}${safeSearch}_page${currentPage}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -97,7 +115,23 @@ export default function AffiliatesData({ filter }) {
           <span className={styles.tableIcon}>📊</span>
           Affiliates Data
         </h2>
+
         <div className={styles.tableActions}>
+          <div className={styles.searchWrapper}>
+            <input
+              type="text"
+              placeholder="Search by phone number..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className={styles.searchInput}
+            />
+            {search && (
+              <button className={styles.clearSearch} onClick={() => setSearch('')}>
+                ✖
+              </button>
+            )}
+          </div>
+
           <button className={styles.exportButton} onClick={exportCsv} disabled={rows.length === 0}>
             <span className={styles.exportIcon}>📥</span>
             Export CSV
@@ -113,7 +147,7 @@ export default function AffiliatesData({ filter }) {
               <th className={styles.th}>Actual Coins</th>
               <th className={styles.th}>Pending Commission</th>
               <th className={styles.th}>Created At</th>
-              <th className={styles.th}>Wallet ID</th>
+              <th className={styles.th}>Phone Number</th>
             </tr>
           </thead>
           <tbody className={styles.tableBody}>
@@ -154,7 +188,7 @@ export default function AffiliatesData({ filter }) {
                 </td>
                 <td className={styles.td}>
                   <div className={styles.walletIdCell}>
-                    #{r.id}
+                    {r.phoneNumber || '—'}
                   </div>
                 </td>
               </tr>
