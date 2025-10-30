@@ -47,24 +47,15 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
       name: 'Management',
       items: [
         { name: 'Users', icon: faUsers, path: '/superadmin/users' },
-        { name: 'Roles & Permissions', icon: faUserCircle, path: '/superadmin/profile' },
-        { name: 'Matches', icon: faHeart, path: '/fyndr/matches' },
-        { name: 'Conversation', icon: faComments, path: '/fyndr/conversation' }
+        { name: 'Roles & Permissions', icon: faUserCircle, path: '/superadmin/profile' }
       ]
     },
     {
       name: 'Business',
       items: [
         { name: 'Affiliates', icon: faHandshake, path: '/superadmin/affiliates' },
-        { name: 'Revenue', icon: faMoneyBillWave, path: '/superadmin/revenue' }
-      ]
-    },
-    {
-      name: 'Systems',
-      items: [
-        { name: 'Reports', icon: faClipboardList, path: '/fyndr/reports' },
-        { name: 'Moderation', icon: faShieldAlt, path: '/fyndr/moderation' },
-        { name: 'Settings', icon: faCog, path: '/fyndr/settings' }
+        { name: 'Revenue', icon: faMoneyBillWave, path: '/superadmin/revenue' },
+        { name: 'Withdrawals', icon: faMoneyBillWave, path: '/superadmin/withdrawals' }
       ]
     }
   ];

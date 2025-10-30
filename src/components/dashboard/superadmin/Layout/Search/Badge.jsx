@@ -13,15 +13,9 @@ export default function Badge({ user }) {
       </div>
       
       <div className={styles.badgeContainer}>
-        <div className={`${styles.badge} ${active ? styles.badgeActive : styles.badgeInactive}`}>
-          {active ? "⭐" : "⭐"}
-        </div>
         <div className={styles.statusContainer}>
           <div className={`${styles.status} ${active ? styles.statusActive : styles.statusInactive}`}>
             {active ? "Verified" : "Inactive"}
-          </div>
-          <div className={styles.statusDescription}>
-            {active ? "This user is serious about dating" : "No badge"}
           </div>
         </div>
       </div>
@@ -34,12 +28,6 @@ export default function Badge({ user }) {
           </span>
         </div>
       )}
-      
-      <div className={styles.footer}>
-        <button className={styles.actionButton}>
-          {active ? "Manage" : "False"}
-        </button>
-      </div>
     </div>
   );
 }

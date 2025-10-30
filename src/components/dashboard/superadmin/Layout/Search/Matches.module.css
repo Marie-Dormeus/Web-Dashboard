@@ -110,12 +110,14 @@
 .empty h4 {
   margin: 0;
   font-size: 16px;
-  color: #666;
+  font-weight: 400;
+  color: #131212;
 }
 
 .empty p {
   margin: 0;
   font-size: 14px;
+  color: black;
 }
 
 .placeholder {

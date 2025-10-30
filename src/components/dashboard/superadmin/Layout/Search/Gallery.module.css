@@ -36,7 +36,7 @@
 .title {
   margin: 0;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 400;
   color: #333;
 }
 
@@ -154,7 +154,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 12px;
 }
 
@@ -192,7 +192,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(102, 126, 234, 0.8);
+  background: transparent;
   display: flex;
   align-items: center;
   justify-content: center;

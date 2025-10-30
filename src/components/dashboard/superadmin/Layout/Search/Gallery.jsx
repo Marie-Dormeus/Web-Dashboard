@@ -107,7 +107,7 @@ export default function Gallery({ userId }) {
                 loading="lazy"
               />
               <div className={styles.overlay}>
-                <span className={styles.viewIcon}>👁️</span>
+                <span className={styles.viewIcon}>🎯</span>
               </div>
             </div>
           ))}

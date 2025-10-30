@@ -46,17 +46,7 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
     {
       name: 'Management',
       items: [
-        { name: 'Users', icon: faUsers, path: '/fyndr/users' },
-        { name: 'Matches', icon: faHeart, path: '/fyndr/matches' },
-        { name: 'Conversation', icon: faComments, path: '/fyndr/conversation' }
-      ]
-    },
-    {
-      name: 'Systems',
-      items: [
-        { name: 'Reports', icon: faClipboardList, path: '/fyndr/reports' },
-        { name: 'Moderation', icon: faShieldAlt, path: '/fyndr/moderation' },
-        { name: 'Settings', icon: faCog, path: '/fyndr/settings' }
+        { name: 'Users', icon: faUsers, path: '/fyndr/users' }
       ]
     }
   ];

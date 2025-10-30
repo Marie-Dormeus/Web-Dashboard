@@ -30,7 +30,7 @@
   width: 100%;
   max-width: 320px;
   height: 320px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 16px;
   border: 1px solid white;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
@@ -48,8 +48,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(102, 126, 234, 0.475);
-  backdrop-filter: blur(4px);
+  background: transparent;
+  backdrop-filter: blur(0px);
   display: flex;
   align-items: center;
   justify-content: center;

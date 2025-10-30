@@ -11,8 +11,8 @@ export default function Picture({ user }) {
         <img src={img} alt={user?.username || "profile"} className={styles.image} />
         <div className={styles.imageOverlay}>
           <div className={styles.overlayContent}>
-            <span className={styles.viewIcon}>👁️</span>
-            <span className={styles.viewText}>View Profile</span>
+            <span className={styles.viewIcon}>🎯</span>
+            <span className={styles.viewText}> Profile picture</span>
           </div>
         </div>
       </div>

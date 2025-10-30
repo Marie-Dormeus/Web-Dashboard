@@ -16,7 +16,6 @@ export default function Nightpass({ user }) {
         <div className={`${styles.status} ${active ? styles.statusActive : styles.statusInactive}`}>
           {active ? "Active" : "Inactive"}
         </div>
-        <div className={styles.statusIndicator} data-active={active}></div>
       </div>
       
       {active && user.night_pass_expires_at && (
@@ -27,12 +26,6 @@ export default function Nightpass({ user }) {
           </span>
         </div>
       )}
-      
-      <div className={styles.footer}>
-        <button className={styles.actionButton}>
-          {active ? "Manage" : "False"}
-        </button>
-      </div>
     </div>
   );
 }

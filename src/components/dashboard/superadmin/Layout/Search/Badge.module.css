@@ -112,6 +112,10 @@
 
 .status {
   font-size: 14px;
+  padding: 10px 15px;
+  background-color: blue;
+  border-radius: 20px;
+  width: 100px;
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.5px;
