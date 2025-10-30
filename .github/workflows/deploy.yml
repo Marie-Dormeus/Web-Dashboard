@@ -48,7 +48,7 @@ jobs:
             NEW_RELEASE="$RELEASES_DIR/$TIMESTAMP"
             CURRENT_LINK="$APP_PATH/current"
 
-            echo "==> Creating release $NEW_RELEASE"
+            echo "==> Creating releasee $NEW_RELEASE"
             mkdir -p $NEW_RELEASE
             tar -xzf /tmp/release.tar.gz -C $NEW_RELEASE
             rm -f /tmp/release.tar.gz
