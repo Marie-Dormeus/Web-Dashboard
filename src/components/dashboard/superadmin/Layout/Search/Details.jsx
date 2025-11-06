@@ -5,6 +5,7 @@ import Nightpass from "./Nightpass";
 import Badge from "./Badge";
 import Transactions from "./Transactions";
 import Matches from "./Matches";
+import Wallet from "./Wallet"; // << ADDED
 
 export default function Details({ user }) {
   if (!user) {
@@ -31,6 +32,7 @@ export default function Details({ user }) {
         <h3 className={styles.sectionTitle}>Activity & History</h3>
         <div className={styles.activityGrid}>
           <Transactions userId={user.id} />
+          <Wallet userId={user.id} />      {/* << NEW: wallet below Transactions */}
           <Matches userId={user.id} />
         </div>
       </div>

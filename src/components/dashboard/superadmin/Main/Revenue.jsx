@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faDollarSign, faArrowUp, faArrowDown, faMinus } from '@fortawesome/free-solid-svg-icons';
-import styles from "@/css/dashboard/superadmin/Revenue.module.css";
+import styles from "@/css/dashboard/superadmin/Revenuebox.module.css";
 import { useAuth } from "@/context/AuthContext";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL;
