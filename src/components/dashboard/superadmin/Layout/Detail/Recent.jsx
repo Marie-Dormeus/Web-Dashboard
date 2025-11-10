@@ -24,6 +24,9 @@ const Recent = ({ isSidebarCollapsed }) => {
   const [nextCursor, setNextCursor] = useState(null);
   const [hasMore, setHasMore] = useState(true);
 
+  // NEW: button loading state
+  const [buttonLoading, setButtonLoading] = useState(false);
+
   const containerRef = useRef(null);
   const fetchingRef = useRef(false);
 
@@ -209,6 +212,19 @@ const Recent = ({ isSidebarCollapsed }) => {
     return colors[status] || "#95a5a6";
   };
 
+  // NEW: handler for the View All button that toggles a local loading state
+  const handleViewAll = async () => {
+    if (fetchingRef.current) return;
+    setButtonLoading(true);
+    try {
+      await loadMore();
+    } catch (err) {
+      console.error("View All load failed:", err);
+    } finally {
+      setButtonLoading(false);
+    }
+  };
+
   return (
     <div className={`${styles.container} ${isSidebarCollapsed ? styles.expanded : ""}`}>
       <div className={styles.header}>
@@ -252,12 +268,21 @@ const Recent = ({ isSidebarCollapsed }) => {
       <div className={styles.footer}>
         <button
           className={styles.viewAllButton}
-          onClick={() => {
-            if (!fetchingRef.current) loadMore();
-          }}
+          onClick={handleViewAll}
+          disabled={fetchingRef.current || buttonLoading}
+          aria-busy={buttonLoading}
         >
-          <span>View All Activity</span>
-          <span className={styles.buttonIcon}>→</span>
+          {buttonLoading ? (
+            <>
+              <span>Loading...</span>
+              <span className={styles.buttonIcon} style={{ marginLeft: 8 }}>⏳</span>
+            </>
+          ) : (
+            <>
+              <span>View All Activity</span>
+              <span className={styles.buttonIcon}>→</span>
+            </>
+          )}
         </button>
       </div>
     </div>

@@ -2,6 +2,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 import styles from "@/css/dashboard/superadmin/View.module.css";
 import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
 
@@ -31,11 +32,15 @@ const FILTERS = [
 
 export default function View({ isSidebarCollapsed }) {
   const { refreshAccessToken, fetchWithAuth } = useAuth();
+  const router = useRouter();
 
   const [users, setUsers] = useState([]); // current fetched page's users (max 5)
   const [totalCount, setTotalCount] = useState(0);
   const [filter, setFilter] = useState("recent");
   const [loading, setLoading] = useState(false);
+
+  // navigation/loading state (new)
+  const [navLoading, setNavLoading] = useState(false);
 
   // pagination UI state
   const [currentPage, setCurrentPage] = useState(1); // 1-based
@@ -136,8 +141,62 @@ export default function View({ isSidebarCollapsed }) {
   // UI helpers
   const activeCount = users.filter(u => u.status === "Active").length;
 
+  // NEW: when clicking a user row, show nav loading and navigate to /fyndr/search?q=<username>
+  const handleOpenSearchForUser = async (user) => {
+    const q = user.username || user.phone || String(user.id || "");
+    try {
+      setNavLoading(true);
+      // push the route (component will likely unmount as next page loads)
+      router.push(`/fyndr/search?q=${encodeURIComponent(q)}`);
+      // Note: we don't set navLoading=false here because the component will unmount on successful navigation.
+      // If push throws, the catch will reset navLoading.
+    } catch (err) {
+      console.error("Navigation failed", err);
+      setNavLoading(false);
+    }
+  };
+
   return (
     <div className={`${styles.viewContainer} ${isSidebarCollapsed ? styles.expanded : ''}`}>
+      {/* Overlay shown while navigation is in progress */}
+      {navLoading && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.28)",
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            pointerEvents: "auto"
+          }}
+        >
+          <div style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            background: "white",
+            padding: "16px 20px",
+            borderRadius: 10,
+            boxShadow: "0 8px 30px rgba(0,0,0,0.12)",
+            minWidth: 220,
+            justifyContent: "center"
+          }}>
+            {/* SVG spinner using animateTransform so no external CSS required */}
+            <svg width="28" height="28" viewBox="0 0 50 50" aria-hidden>
+              <circle cx="25" cy="25" r="20" fill="none" stroke="#333" strokeWidth="4" strokeOpacity="0.15"></circle>
+              <path fill="#333" d="M25 5 A20 20 0 0 1 45 25 L40 25 A15 15 0 0 0 25 10z">
+                <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="0.9s" repeatCount="indefinite" />
+              </path>
+            </svg>
+            <div style={{ fontSize: 14, fontWeight:400, color: "#111" }}>
+              Opening search...
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className={styles.header}>
         <div className={styles.headerContent}>
           <h2 className={styles.title}>Recent Users</h2>
@@ -160,6 +219,7 @@ export default function View({ isSidebarCollapsed }) {
               onClick={() => setShowFilter(s => !s)}
               aria-haspopup="true"
               aria-expanded={showFilter}
+              disabled={navLoading} // disabled while navigating
             >
               <span>Filter</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -198,6 +258,7 @@ export default function View({ isSidebarCollapsed }) {
                         // fetch page 1 of the selected filter (always 5 items)
                         fetchUsers({ filterKey: f.key, page: 1 });
                       }}
+                      disabled={navLoading}
                     >
                       {f.label}
                     </button>
@@ -223,13 +284,22 @@ export default function View({ isSidebarCollapsed }) {
               a.remove();
               URL.revokeObjectURL(url);
             }}
+            disabled={navLoading}
           >
             Export CSV
           </button>
         </div>
       </div>
 
-      <div className={styles.tableWrapper}>
+      <div
+        className={styles.tableWrapper}
+        style={{
+          // visually indicate disabled state while navLoading
+          opacity: navLoading ? 0.55 : 1,
+          pointerEvents: navLoading ? "none" : "auto",
+          transition: "opacity 120ms ease"
+        }}
+      >
         <table className={styles.usersTable}>
           <thead>
             <tr>
@@ -247,7 +317,12 @@ export default function View({ isSidebarCollapsed }) {
               <tr><td colSpan={5} style={{ padding: 20, textAlign: "center" }}>No users</td></tr>
             ) : (
               users.map((user, idx) => (
-                <tr key={`${user.id}-${idx}`} className={styles.tableRow}>
+                <tr
+                  key={`${user.id}-${idx}`}
+                  className={styles.tableRow}
+                  onClick={() => handleOpenSearchForUser(user)}
+                  style={{ cursor: "pointer" }}
+                >
                   <td className={styles.userCell}>
                     <div className={styles.userInfo}>
                       <div
@@ -308,7 +383,7 @@ export default function View({ isSidebarCollapsed }) {
           <button
             className={styles.paginationBtn}
             onClick={() => handleGoToPage(Math.max(1, currentPage - 1))}
-            disabled={currentPage === 1}
+            disabled={currentPage === 1 || navLoading}
           >
             Previous
           </button>
@@ -318,6 +393,7 @@ export default function View({ isSidebarCollapsed }) {
               key={p}
               className={`${styles.paginationBtn} ${p === currentPage ? styles.active : ""}`}
               onClick={() => handleGoToPage(p)}
+              disabled={navLoading}
             >
               {p}
             </button>
@@ -326,7 +402,7 @@ export default function View({ isSidebarCollapsed }) {
           <button
             className={styles.paginationBtn}
             onClick={() => handleGoToPage(Math.min(pages, currentPage + 1))}
-            disabled={currentPage === pages}
+            disabled={currentPage === pages || navLoading}
           >
             Next
           </button>
