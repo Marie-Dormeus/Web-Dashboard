@@ -80,11 +80,6 @@ export default function C2B({ filter }) {
             <span>Total transactions completed</span>
           </div>
         </div>
-        
-        <div className={styles.footer}>
-          <span className={styles.infoIcon}>ℹ️</span>
-          <span className={styles.info}>Sum of trans_amount in c2b_transactions • Real-time data</span>
-        </div>
       </div>
     </div>
   );
