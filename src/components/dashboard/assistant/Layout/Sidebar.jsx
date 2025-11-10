@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faGlassMartiniAlt, faRing } from '@fortawesome/free-solid-svg-icons';
+
 import { 
   faChartLine, 
   faChartBar, 
@@ -46,7 +48,9 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
     {
       name: 'Management',
       items: [
-        { name: 'Users', icon: faUsers, path: '/fyndr/users' }
+        { name: 'Users', icon: faUsers, path: '/fyndr/users' },
+        { name: 'Night Pass', icon: faGlassMartiniAlt , path: '/fyndr/nightpass' },
+        { name: 'Serious Badge', icon: faRing , path: '/fyndr/seriousbadge' },
       ]
     }
   ];
