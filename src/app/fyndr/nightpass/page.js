@@ -1,4 +1,4 @@
-// app/superadmin/dashboard/page.jsx
+// app/superadmin/dashboard/page.js
 import React from 'react';
 import ClientOnly from '@/context/ClientOnly';
 import AuthGate from '@/context/AuthGate';

@@ -21,6 +21,10 @@ export default function Main({ isSidebarCollapsed }) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 10;
 
+  // Phone search states: phoneInput (controlled input), phoneQuery (applied query)
+  const [phoneInput, setPhoneInput] = useState("");
+  const [phoneQuery, setPhoneQuery] = useState("");
+
   useEffect(() => {
     let mounted = true;
     const load = async () => {
@@ -37,7 +41,9 @@ export default function Main({ isSidebarCollapsed }) {
 
       try {
         const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
-        const url = `${apiBase}/api/nightpass?filter=${encodeURIComponent(filter)}`;
+        // append phone query param only if provided
+        const phoneParam = phoneQuery ? `&phone=${encodeURIComponent(phoneQuery)}` : "";
+        const url = `${apiBase}/api/nightpass?filter=${encodeURIComponent(filter)}${phoneParam}`;
         const res = await fetchWithAuth(url, { method: "GET" });
         if (!res.ok) {
           const txt = await res.text();
@@ -57,13 +63,14 @@ export default function Main({ isSidebarCollapsed }) {
 
     load();
     return () => { mounted = false; };
-  }, [filter, refreshAccessToken, fetchWithAuth]);
+  }, [filter, phoneQuery, refreshAccessToken, fetchWithAuth]);
 
-  // Calculate pagination
-  const totalPages = Math.ceil(users.length / itemsPerPage);
+  // Pagination calculations
+  const totalPages = Math.max(1, Math.ceil(users.length / itemsPerPage));
   const startIndex = (currentPage - 1) * itemsPerPage;
   const currentUsers = users.slice(startIndex, startIndex + itemsPerPage);
 
+  // Helpers
   const formatInstant = (isoString) => {
     if (!isoString) return "-";
     try {
@@ -72,6 +79,25 @@ export default function Main({ isSidebarCollapsed }) {
     } catch {
       return isoString;
     }
+  };
+
+  const statusClass = (s) => {
+    // base class always present
+    const base = styles.statusBadge || "statusBadge";
+    if (!s) return `${base}`;
+    const norm = ("" + s).trim().toLowerCase();
+    if (norm === "active") {
+      return `${base} ${styles.statusActive || "statusActive"}`;
+    }
+    // treat anything else as inactive/other
+    return `${base} ${styles.statusInactive || "statusInactive"}`;
+  };
+
+  const formatStatusText = (s) => {
+    if (!s) return "—";
+    const str = "" + s;
+    // Capitalize first letter and lowercase the rest
+    return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   };
 
   const handlePrevious = () => {
@@ -91,15 +117,25 @@ export default function Main({ isSidebarCollapsed }) {
     const showPages = 5;
     let start = Math.max(1, currentPage - Math.floor(showPages / 2));
     let end = Math.min(totalPages, start + showPages - 1);
-    
+
     if (end - start + 1 < showPages) {
       start = Math.max(1, end - showPages + 1);
     }
-    
+
     for (let i = start; i <= end; i++) {
       pages.push(i);
     }
     return pages;
+  };
+
+  // Phone search actions
+  const applyPhoneSearch = () => {
+    setPhoneQuery(phoneInput.trim());
+  };
+
+  const clearPhoneSearch = () => {
+    setPhoneInput("");
+    setPhoneQuery("");
   };
 
   return (
@@ -109,7 +145,9 @@ export default function Main({ isSidebarCollapsed }) {
         <div className={styles.headerContent}>
           <div className={styles.titleSection}>
             <div className={styles.titleWrapper}>
-              <span className={styles.titleIcon}>🌙</span>
+              <div className={styles.titleIconContainer}>
+                <span className={styles.titleIcon}>🌙</span>
+              </div>
               <div>
                 <h1 className={styles.title}>Night Pass Management</h1>
                 <p className={styles.subtitle}>Monitor and manage night pass holders</p>
@@ -128,18 +166,57 @@ export default function Main({ isSidebarCollapsed }) {
               </div>
             </div>
 
-            <div className={styles.filterWrapper}>
-              <div className={styles.filterLabel}>
-                <span className={styles.filterIcon}>⏱️</span>
-                Filter by
+            <div className={styles.filterGroup}>
+              <div className={styles.filterWrapper}>
+                <div className={styles.filterLabel}>
+                  <span className={styles.filterIcon}>⏱️</span>
+                  Filter by
+                </div>
+                <select
+                  className={styles.select}
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                >
+                  {FILTERS.map((f) => <option key={f} value={f}>{f}</option>)}
+                </select>
               </div>
-              <select
-                className={styles.select}
-                value={filter}
-                onChange={(e) => setFilter(e.target.value)}
-              >
-                {FILTERS.map((f) => <option key={f} value={f}>{f}</option>)}
-              </select>
+
+              {/* Phone search */}
+              <div className={styles.phoneWrapper}>
+                <div className={styles.filterLabel}>
+                  <span className={styles.filterIcon}>🔎</span>
+                  Phone Search
+                </div>
+                <div className={styles.phoneControls}>
+                  <div className={styles.phoneInputContainer}>
+                    <input
+                      className={styles.phoneInput}
+                      placeholder="Enter phone number"
+                      value={phoneInput}
+                      onChange={(e) => setPhoneInput(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') applyPhoneSearch();
+                      }}
+                    />
+                    <div className={styles.phoneButtons}>
+                      <button
+                        className={`${styles.phoneButton} ${styles.phoneButtonPrimary}`}
+                        onClick={applyPhoneSearch}
+                        title="Search"
+                      >
+                        Search
+                      </button>
+                      <button
+                        className={`${styles.phoneButton} ${styles.phoneButtonSecondary}`}
+                        onClick={clearPhoneSearch}
+                        title="Clear"
+                      >
+                        Clear
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -150,7 +227,9 @@ export default function Main({ isSidebarCollapsed }) {
         {loading ? (
           <div className={styles.loadingState}>
             <div className={styles.loadingContent}>
-              <div className={styles.loadingSpinner}>⏳</div>
+              <div className={styles.loadingSpinner}>
+                <div className={styles.spinner}></div>
+              </div>
               <div className={styles.loadingText}>
                 <p className={styles.loadingMessage}>Loading night pass data</p>
                 <p className={styles.loadingSubtitle}>Please wait while we fetch the latest information</p>
@@ -165,11 +244,11 @@ export default function Main({ isSidebarCollapsed }) {
                 <p className={styles.errorMessage}>Unable to load data</p>
                 <p className={styles.errorSubtitle}>{error}</p>
               </div>
-              <button 
+              <button
                 className={styles.retryButton}
                 onClick={() => window.location.reload()}
               >
-                <span>🔄</span>
+                <span className={styles.retryIcon}>🔄</span>
                 Refresh Page
               </button>
             </div>
@@ -180,7 +259,7 @@ export default function Main({ isSidebarCollapsed }) {
               <div className={styles.emptyIcon}>📭</div>
               <div className={styles.emptyText}>
                 <p className={styles.emptyMessage}>No pass holders found</p>
-                <p className={styles.emptySubtitle}>Try adjusting your filter settings</p>
+                <p className={styles.emptySubtitle}>Try adjusting your filter settings or search criteria</p>
               </div>
             </div>
           </div>
@@ -208,11 +287,18 @@ export default function Main({ isSidebarCollapsed }) {
                         Expires At
                       </div>
                     </th>
+                    {/* Status column */}
+                    <th className={styles.tableHeaderCell}>
+                      <div className={styles.headerCellContent}>
+                        <span className={styles.headerIcon}>🟢</span>
+                        Status
+                      </div>
+                    </th>
                   </tr>
                 </thead>
                 <tbody className={styles.tableBody}>
                   {currentUsers.map((u, idx) => (
-                    <tr key={`${u.username}-${idx}`} className={styles.tableRow}>
+                    <tr key={`${u.username || "user"}-${idx}`} className={styles.tableRow}>
                       <td className={styles.tableCell}>
                         <div className={styles.cellContent}>
                           <span className={styles.userAvatar}>👤</span>
@@ -229,6 +315,11 @@ export default function Main({ isSidebarCollapsed }) {
                         <div className={styles.cellContent}>
                           <span className={styles.dateIcon}>📅</span>
                           <span className={styles.dateText}>{formatInstant(u.nightPassExpiresAt)}</span>
+                        </div>
+                      </td>
+                      <td className={styles.tableCell}>
+                        <div className={styles.cellContent}>
+                          <span className={statusClass(u.status)}>{formatStatusText(u.status)}</span>
                         </div>
                       </td>
                     </tr>
@@ -252,7 +343,7 @@ export default function Main({ isSidebarCollapsed }) {
                     onClick={handlePrevious}
                     disabled={currentPage === 1}
                   >
-                    <span>‹</span>
+                    <span className={styles.paginationIcon}>‹</span>
                     Previous
                   </button>
 
@@ -274,7 +365,7 @@ export default function Main({ isSidebarCollapsed }) {
                     disabled={currentPage === totalPages}
                   >
                     Next
-                    <span>›</span>
+                    <span className={styles.paginationIcon}>›</span>
                   </button>
                 </div>
               </div>

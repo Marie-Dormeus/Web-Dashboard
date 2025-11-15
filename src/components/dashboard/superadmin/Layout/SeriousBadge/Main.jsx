@@ -23,6 +23,10 @@ export default function Main({ isSidebarCollapsed }) {
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
 
+  // Phone search: typed input (phoneInput) and applied search (phone)
+  const [phoneInput, setPhoneInput] = useState('');
+  const [phone, setPhone] = useState('');
+
   useEffect(() => {
     let mounted = true;
     const load = async () => {
@@ -38,7 +42,11 @@ export default function Main({ isSidebarCollapsed }) {
 
       try {
         const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080';
-        const url = `${apiBase}/api/badges/serious?filter=${encodeURIComponent(filter)}`;
+        let url = `${apiBase}/api/badges/serious?filter=${encodeURIComponent(filter)}`;
+        if (phone && phone.trim() !== '') {
+          url += `&phone=${encodeURIComponent(phone.trim())}`;
+        }
+
         const res = await fetchWithAuth(url, { method: 'GET' });
         if (!res.ok) {
           const txt = await res.text();
@@ -60,7 +68,7 @@ export default function Main({ isSidebarCollapsed }) {
 
     load();
     return () => { mounted = false; };
-  }, [filter, refreshAccessToken, fetchWithAuth]);
+  }, [filter, phone, refreshAccessToken, fetchWithAuth]);
 
   // Pagination calculations
   const totalPages = Math.ceil(users.length / ITEMS_PER_PAGE);
@@ -153,6 +161,38 @@ export default function Main({ isSidebarCollapsed }) {
                 <option key={f} value={f}>{f}</option>
               ))}
             </select>
+          </div>
+
+          {/* Phone search control (does not change other UI) */}
+          <div className={styles.filterGroup}>
+            <div className={styles.filterLabel}>
+              <span className={styles.filterIcon}>🔎</span>
+              Phone Search
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <input
+                type="text"
+                placeholder="Enter phone number"
+                value={phoneInput}
+                onChange={(e) => setPhoneInput(e.target.value)}
+                className={styles.select}
+                style={{ padding: '8px 10px' }}
+              />
+              <button
+                onClick={() => { setPhone(phoneInput); setCurrentPage(1); }}
+                className={styles.retryButton}
+                style={{ padding: '8px 12px', margin: 0 }}
+              >
+                Search
+              </button>
+              <button
+                onClick={() => { setPhoneInput(''); setPhone(''); setCurrentPage(1); }}
+                className={styles.retryButton}
+                style={{ padding: '8px 12px', margin: 0, background: '#e2e8f0', color: '#2d3748' }}
+              >
+                Clear
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -254,6 +294,12 @@ export default function Main({ isSidebarCollapsed }) {
                         Expiration Date
                       </span>
                     </th>
+                    <th className={styles.th}>
+                      <span className={styles.thContent}>
+                        <span className={styles.thIcon}>🏷️</span>
+                        Status
+                      </span>
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -275,6 +321,11 @@ export default function Main({ isSidebarCollapsed }) {
                         <div className={styles.dateCell}>
                           <span className={styles.dateIcon}>🗓️</span>
                           {formatDate(u.seriousBadgeExpiresAt)}
+                        </div>
+                      </td>
+                      <td className={styles.td}>
+                        <div className={styles.statusCell}>
+                          <span className={styles.statusBadge}>{u.status ?? '-'}</span>
                         </div>
                       </td>
                     </tr>

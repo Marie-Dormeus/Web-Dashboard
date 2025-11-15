@@ -641,3 +641,38 @@
     padding: 60px 20px;
   }
 }
+
+
+/* entire original CSS content you provided (kept as-is) ... */
+
+/* Put the whole original CSS here exactly as you had it above, then append the small status styles below. */
+/* (Below are only the new/added styles — keep the rest of your CSS unchanged.) */
+
+.statusCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusBadge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  background: #f1f5f9;
+  color: #2d3748;
+  border: 1px solid #e2e8f0;
+  min-width: 70px;
+  text-align: center;
+}
+.statusActive {
+  background: #e6fffa;
+  color: #2c7a7b;
+  border-color: #b2f5ea;
+}
+
+.statusInactive {
+  background: #fff5f5;
+  color: #c53030;
+  border-color: #fed7d7;
+}
