@@ -3,17 +3,8 @@ import React, { useEffect, useState } from "react";
 import styles from "@/css/dashboard/superadmin/Maintable.module.css";
 import { useAuth } from "@/context/AuthContext";
 
-const FILTERS = [
-  "Today",
-  "Yesterday",
-  "Last 7 Days",
-  "Last 14 days",
-  "Last 30 Days"
-];
-
 export default function Main({ isSidebarCollapsed }) {
   const { refreshAccessToken, fetchWithAuth } = useAuth();
-  const [filter, setFilter] = useState("Last 7 Days");
   const [loading, setLoading] = useState(false);
   const [users, setUsers] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -41,9 +32,8 @@ export default function Main({ isSidebarCollapsed }) {
 
       try {
         const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
-        // append phone query param only if provided
-        const phoneParam = phoneQuery ? `&phone=${encodeURIComponent(phoneQuery)}` : "";
-        const url = `${apiBase}/api/nightpass?filter=${encodeURIComponent(filter)}${phoneParam}`;
+        const phoneParam = phoneQuery ? `?phone=${encodeURIComponent(phoneQuery)}` : "";
+        const url = `${apiBase}/api/nightpass${phoneParam}`;
         const res = await fetchWithAuth(url, { method: "GET" });
         if (!res.ok) {
           const txt = await res.text();
@@ -54,7 +44,7 @@ export default function Main({ isSidebarCollapsed }) {
         setUsers(data.users || []);
         setTotalCount(data.totalCount || 0);
       } catch (e) {
-        console.error("Failed to fetch night pass users:", e);
+        console.error("Failed to fetch active night pass users:", e);
         if (mounted) setError("Failed to load data");
       } finally {
         if (mounted) setLoading(false);
@@ -63,7 +53,7 @@ export default function Main({ isSidebarCollapsed }) {
 
     load();
     return () => { mounted = false; };
-  }, [filter, phoneQuery, refreshAccessToken, fetchWithAuth]);
+  }, [phoneQuery, refreshAccessToken, fetchWithAuth]);
 
   // Pagination calculations
   const totalPages = Math.max(1, Math.ceil(users.length / itemsPerPage));
@@ -82,21 +72,18 @@ export default function Main({ isSidebarCollapsed }) {
   };
 
   const statusClass = (s) => {
-    // base class always present
     const base = styles.statusBadge || "statusBadge";
     if (!s) return `${base}`;
     const norm = ("" + s).trim().toLowerCase();
     if (norm === "active") {
       return `${base} ${styles.statusActive || "statusActive"}`;
     }
-    // treat anything else as inactive/other
     return `${base} ${styles.statusInactive || "statusInactive"}`;
   };
 
   const formatStatusText = (s) => {
     if (!s) return "—";
     const str = "" + s;
-    // Capitalize first letter and lowercase the rest
     return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
   };
 
@@ -150,7 +137,7 @@ export default function Main({ isSidebarCollapsed }) {
               </div>
               <div>
                 <h1 className={styles.title}>Night Pass Management</h1>
-                <p className={styles.subtitle}>Monitor and manage night pass holders</p>
+                <p className={styles.subtitle}>Monitor and manage active night pass holders</p>
               </div>
             </div>
           </div>
@@ -166,58 +153,43 @@ export default function Main({ isSidebarCollapsed }) {
               </div>
             </div>
 
-            <div className={styles.filterGroup}>
-              <div className={styles.filterWrapper}>
-                <div className={styles.filterLabel}>
-                  <span className={styles.filterIcon}>⏱️</span>
-                  Filter by
-                </div>
-                <select
-                  className={styles.select}
-                  value={filter}
-                  onChange={(e) => setFilter(e.target.value)}
-                >
-                  {FILTERS.map((f) => <option key={f} value={f}>{f}</option>)}
-                </select>
+            {/* Phone search */}
+            <div className={styles.phoneWrapper}>
+              <div className={styles.filterLabel}>
+                <span className={styles.filterIcon}>🔎</span>
+                Phone Search
               </div>
-
-              {/* Phone search */}
-              <div className={styles.phoneWrapper}>
-                <div className={styles.filterLabel}>
-                  <span className={styles.filterIcon}>🔎</span>
-                  Phone Search
-                </div>
-                <div className={styles.phoneControls}>
-                  <div className={styles.phoneInputContainer}>
-                    <input
-                      className={styles.phoneInput}
-                      placeholder="Enter phone number"
-                      value={phoneInput}
-                      onChange={(e) => setPhoneInput(e.target.value)}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') applyPhoneSearch();
-                      }}
-                    />
-                    <div className={styles.phoneButtons}>
-                      <button
-                        className={`${styles.phoneButton} ${styles.phoneButtonPrimary}`}
-                        onClick={applyPhoneSearch}
-                        title="Search"
-                      >
-                        Search
-                      </button>
-                      <button
-                        className={`${styles.phoneButton} ${styles.phoneButtonSecondary}`}
-                        onClick={clearPhoneSearch}
-                        title="Clear"
-                      >
-                        Clear
-                      </button>
-                    </div>
+              <div className={styles.phoneControls}>
+                <div className={styles.phoneInputContainer}>
+                  <input
+                    className={styles.phoneInput}
+                    placeholder="Enter phone number"
+                    value={phoneInput}
+                    onChange={(e) => setPhoneInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') applyPhoneSearch();
+                    }}
+                  />
+                  <div className={styles.phoneButtons}>
+                    <button
+                      className={`${styles.phoneButton} ${styles.phoneButtonPrimary}`}
+                      onClick={applyPhoneSearch}
+                      title="Search"
+                    >
+                      Search
+                    </button>
+                    <button
+                      className={`${styles.phoneButton} ${styles.phoneButtonSecondary}`}
+                      onClick={clearPhoneSearch}
+                      title="Clear"
+                    >
+                      Clear
+                    </button>
                   </div>
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -258,8 +230,8 @@ export default function Main({ isSidebarCollapsed }) {
             <div className={styles.emptyContent}>
               <div className={styles.emptyIcon}>📭</div>
               <div className={styles.emptyText}>
-                <p className={styles.emptyMessage}>No pass holders found</p>
-                <p className={styles.emptySubtitle}>Try adjusting your filter settings or search criteria</p>
+                <p className={styles.emptyMessage}>No active pass holders found</p>
+                <p className={styles.emptySubtitle}>Try using phone search or check back later</p>
               </div>
             </div>
           </div>
@@ -287,7 +259,6 @@ export default function Main({ isSidebarCollapsed }) {
                         Expires At
                       </div>
                     </th>
-                    {/* Status column */}
                     <th className={styles.tableHeaderCell}>
                       <div className={styles.headerCellContent}>
                         <span className={styles.headerIcon}>🟢</span>

@@ -1,0 +1,409 @@
+.container {
+  padding: 24px;
+  background: #f8fafc;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.container.expanded {
+  margin-left: 0;
+}
+
+/* Header Styles */
+.header {
+  background: white;
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.headerContent {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 28px;
+  color: #1a202c;
+  margin: 0 0 8px 0;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleIcon {
+  font-size: 32px;
+}
+
+.subtitle {
+  color: #718096;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+/* Search Form */
+.searchForm {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.searchContainer {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #a0aec0;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 14px 16px 14px 48px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 16px;
+  background: white;
+  color: #000;
+  transition: all 0.2s ease;
+  font-weight: 400;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.searchInput::placeholder {
+  color: #a0aec0;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: 12px;
+}
+
+.primaryButton, .secondaryButton {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.primaryButton {
+  background: #4299e1;
+  color: white;
+}
+
+.primaryButton:hover {
+  background: #3182ce;
+  transform: translateY(-1px);
+}
+
+.secondaryButton {
+  background: white;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+}
+
+.secondaryButton:hover {
+  background: #f7fafc;
+  border-color: #cbd5e0;
+}
+
+/* Content Area */
+.content {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+/* Loading State */
+.loadingState {
+  text-align: center;
+  padding: 60px 20px;
+  color: #718096;
+}
+
+.spinner {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Error State */
+.errorState {
+  text-align: center;
+  padding: 60px 20px;
+  color: #e53e3e;
+}
+
+.errorIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.errorState h3 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 400;
+  color: #c53030;
+}
+
+.errorState p {
+  margin: 0 0 24px 0;
+  color: #718096;
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 80px 20px;
+  color: #718096;
+}
+
+.emptyIcon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  display: block;
+  opacity: 0.6;
+}
+
+.emptyState h3 {
+  margin: 0 0 12px 0;
+  font-size: 20px;
+  font-weight: 400;
+  color: #4a5568;
+}
+
+.emptyState p {
+  margin: 0 0 24px 0;
+  font-size: 16px;
+}
+
+/* Table Container */
+.tableContainer {
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.tableHeader {
+  background: #f7fafc;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.resultsInfo {
+  color: #718096;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+
+.resultsIcon {
+  font-size: 18px;
+}
+
+/* Table Styles */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.table th {
+  background: #f7fafc;
+  padding: 20px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-weight: 400;
+  color: #4a5568;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.columnHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.columnIcon {
+  font-size: 16px;
+}
+
+.table td {
+  padding: 20px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  font-weight: 400;
+  color: #2d3748;
+}
+
+.tableRow:hover {
+  background: #f8fafc;
+}
+
+.tableRow:last-child td {
+  border-bottom: none;
+}
+
+/* Cell Styles */
+.userCell, .phoneCell, .locationCell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.userIcon, .phoneIcon, .locationIcon {
+  font-size: 16px;
+  color: #a0aec0;
+  flex-shrink: 0;
+}
+
+.numberColumn {
+  text-align: right;
+}
+
+.coordinate {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 14px;
+  color: #2d3748;
+  background: #f7fafc;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.noData {
+  color: #a0aec0;
+  font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .header {
+    padding: 24px;
+  }
+  
+  .searchForm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .buttonGroup {
+    justify-content: stretch;
+  }
+  
+  .primaryButton, .secondaryButton {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .tableContainer {
+    border: none;
+    border-radius: 0;
+  }
+  
+  .table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .table th,
+  .table td {
+    padding: 16px 12px;
+    font-size: 14px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .titleIcon {
+    font-size: 28px;
+  }
+  
+  .header {
+    padding: 20px;
+  }
+  
+  .content {
+    padding: 16px;
+    margin: 0 -16px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 16px;
+  }
+  
+  .title {
+    font-size: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .searchContainer {
+    min-width: auto;
+  }
+  
+  .table th,
+  .table td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+  
+  .userCell, .phoneCell, .locationCell {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .columnHeader {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

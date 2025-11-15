@@ -3,19 +3,10 @@ import React, { useEffect, useState } from "react";
 import styles from '@/css/dashboard/superadmin/serious.module.css';
 import { useAuth } from '@/context/AuthContext';
 
-const FILTERS = [
-  "Today",
-  "Yesterday",
-  "Last 7 days",
-  "Last 14 days",
-  "Last 30 days"
-];
-
 const ITEMS_PER_PAGE = 10;
 
 export default function Main({ isSidebarCollapsed }) {
   const { refreshAccessToken, fetchWithAuth } = useAuth();
-  const [filter, setFilter] = useState("Last 7 days");
   const [loading, setLoading] = useState(false);
   const [users, setUsers] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -42,9 +33,9 @@ export default function Main({ isSidebarCollapsed }) {
 
       try {
         const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8080';
-        let url = `${apiBase}/api/badges/serious?filter=${encodeURIComponent(filter)}`;
+        let url = `${apiBase}/api/badges/serious`;
         if (phone && phone.trim() !== '') {
-          url += `&phone=${encodeURIComponent(phone.trim())}`;
+          url += `?phone=${encodeURIComponent(phone.trim())}`;
         }
 
         const res = await fetchWithAuth(url, { method: 'GET' });
@@ -68,10 +59,10 @@ export default function Main({ isSidebarCollapsed }) {
 
     load();
     return () => { mounted = false; };
-  }, [filter, phone, refreshAccessToken, fetchWithAuth]);
+  }, [phone, refreshAccessToken, fetchWithAuth]);
 
   // Pagination calculations
-  const totalPages = Math.ceil(users.length / ITEMS_PER_PAGE);
+  const totalPages = Math.max(1, Math.ceil(users.length / ITEMS_PER_PAGE));
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, users.length);
   const currentUsers = users.slice(startIndex, endIndex);
@@ -105,15 +96,15 @@ export default function Main({ isSidebarCollapsed }) {
     setCurrentPage(page);
   };
 
-  // Generate visible page numbers
   const getVisiblePages = () => {
     const pages = [];
     const maxVisible = 5;
     let start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
-    const end = Math.min(totalPages, start + maxVisible - 1);
-    
+    let end = Math.min(totalPages, start + maxVisible - 1);
+
     if (end - start + 1 < maxVisible) {
       start = Math.max(1, end - maxVisible + 1);
+      end = Math.min(totalPages, start + maxVisible - 1);
     }
 
     for (let i = start; i <= end; i++) {
@@ -147,23 +138,7 @@ export default function Main({ isSidebarCollapsed }) {
             </div>
           </div>
 
-          <div className={styles.filterGroup}>
-            <div className={styles.filterLabel}>
-              <span className={styles.filterIcon}>⏰</span>
-              Time Period
-            </div>
-            <select
-              value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              className={styles.select}
-            >
-              {FILTERS.map(f => (
-                <option key={f} value={f}>{f}</option>
-              ))}
-            </select>
-          </div>
-
-          {/* Phone search control (does not change other UI) */}
+          {/* Phone search control */}
           <div className={styles.filterGroup}>
             <div className={styles.filterLabel}>
               <span className={styles.filterIcon}>🔎</span>
@@ -177,6 +152,7 @@ export default function Main({ isSidebarCollapsed }) {
                 onChange={(e) => setPhoneInput(e.target.value)}
                 className={styles.select}
                 style={{ padding: '8px 10px' }}
+                onKeyDown={(e) => { if (e.key === 'Enter') { setPhone(phoneInput); setCurrentPage(1); } }}
               />
               <button
                 onClick={() => { setPhone(phoneInput); setCurrentPage(1); }}
@@ -203,10 +179,10 @@ export default function Main({ isSidebarCollapsed }) {
           <div className={styles.summaryIcon}>📈</div>
           <div className={styles.summaryContent}>
             <div className={styles.summaryValue}>{filteredCount.toLocaleString()}</div>
-            <div className={styles.summaryLabel}>Showing for {filter}</div>
+            <div className={styles.summaryLabel}>Showing</div>
           </div>
         </div>
-        
+
         <div className={styles.summaryCard}>
           <div className={styles.summaryIcon}>📊</div>
           <div className={styles.summaryContent}>
@@ -214,7 +190,7 @@ export default function Main({ isSidebarCollapsed }) {
             <div className={styles.summaryLabel}>Current Page</div>
           </div>
         </div>
-        
+
         <div className={styles.summaryCard}>
           <div className={styles.summaryIcon}>🔢</div>
           <div className={styles.summaryContent}>
@@ -256,7 +232,7 @@ export default function Main({ isSidebarCollapsed }) {
             <div className={styles.emptyContent}>
               <div className={styles.emptyTitle}>No Badge Holders Found</div>
               <div className={styles.emptySubtitle}>
-                There are no serious badge holders for the selected time period.
+                There are no serious badge holders matching the search.
               </div>
             </div>
           </div>
