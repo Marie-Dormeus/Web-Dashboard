@@ -1,0 +1,59 @@
+name: Build and Deploy to VM
+
+on:
+  push:
+    branches:
+      - springboot
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+
+      - name: Build JAR
+        run: mvn clean package -DskipTests
+
+      - name: Copy JAR to VM
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          source: "target/fynder_backend-0.0.1-SNAPSHOT.jar"
+          strip_components: 1
+          target: "/opt/apps/"
+
+
+      - name: Restart App on VM
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            sudo systemctl restart dashboad_fyndr
+
+
+      - name: Show last 30 lines of app logs
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: | 
+           sudo journalctl -u dashboad_fyndr -n 25 --no-pager
+  
+
+  #   sudo nano /etc/systemd/system/dashboad_fyndr.service
+  #   sudo systemctl daemon-reload
+  #   sudo systemctl restart dashboad_fyndr
+  #   sudo systemctl status dashboad_fyndr
