@@ -19,7 +19,8 @@ import {
   faShieldAlt,
   faCog,
   faBars,
-  faChevronLeft
+  faChevronLeft,
+  faMapMarkerAlt
 } from '@fortawesome/free-solid-svg-icons';
 import styles from '@/css/dashboard/superadmin/Sidebar.module.css';
 
@@ -51,6 +52,7 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
         { name: 'Users', icon: faUsers, path: '/fyndr/users' },
         { name: 'Night Pass', icon: faGlassMartiniAlt , path: '/fyndr/nightpass' },
         { name: 'Serious Badge', icon: faRing , path: '/fyndr/seriousbadge' },
+        { name: 'Location', icon: faMapMarkerAlt , path: '/fyndr/location' }
       ]
     }
   ];
@@ -61,13 +63,11 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
 
   const isActive = (path) => {
     if (!pathname) return false;
-    // exact match or startsWith for nested routes
     return pathname === path || pathname.startsWith(path + '/') || pathname.startsWith(path);
   };
 
   return (
     <div className={`${styles.sidebar} ${isCollapsed ? styles.collapsed : ''}`}>
-      {/* Logo Section */}
       <div className={styles.logoSection}>
         <div className={styles.logoContainer}>
           <img 
@@ -93,7 +93,6 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
         </button>
       </div>
 
-      {/* Navigation Groups */}
       <nav className={styles.navigation}>
         {menuGroups.map((group, index) => (
           <div key={group.name} className={styles.menuGroup}>

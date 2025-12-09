@@ -19,7 +19,8 @@ import {
   faShieldAlt,
   faCog,
   faBars,
-  faChevronLeft
+  faChevronLeft,
+  faMapMarkerAlt
 } from '@fortawesome/free-solid-svg-icons';
 import styles from '@/css/dashboard/superadmin/Sidebar.module.css';
 
@@ -51,7 +52,8 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
         { name: 'Users', icon: faUsers, path: '/superadmin/users' },
         { name: 'Night Pass', icon: faGlassMartiniAlt , path: '/fyndr/nightpass' },
         { name: 'Serious Badge', icon: faRing , path: '/fyndr/seriousbadge' },
-        { name: 'Roles & Permissions', icon: faUserCircle, path: '/superadmin/profile' }
+        { name: 'Roles & Permissions', icon: faUserCircle, path: '/superadmin/profile' },
+        { name: 'Location', icon: faMapMarkerAlt, path: '/fyndr/location/' }
       ]
     },
     {

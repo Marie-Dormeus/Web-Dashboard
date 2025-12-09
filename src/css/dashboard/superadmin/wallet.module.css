@@ -9,6 +9,8 @@
   overflow: hidden;
   height: 100%;
   cursor: pointer;
+  display: flex;
+  flex-direction: column;
 }
 
 .metricCard.expanded {
@@ -32,7 +34,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: white;
+  background: linear-gradient(90deg, goldenrod 0%, #ffd700 100%);
   border-radius: 20px 20px 0 0;
 }
 
@@ -47,6 +49,8 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
 }
 
 .cardHeader {
@@ -62,13 +66,14 @@
 .iconContainer {
   width: 60px;
   height: 60px;
-  background: goldenrod;
+  background: linear-gradient(135deg, goldenrod 0%, #ffd700 100%);
   border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-right: 1rem;
   box-shadow: 0 4px 15px rgba(142, 142, 8, 0.3);
+  flex-shrink: 0;
 }
 
 .metricCard.expanded .iconContainer {
@@ -100,11 +105,11 @@
 }
 
 .cardBody {
-  margin-bottom: 1.5rem;
   flex: 1;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  margin-bottom: 1.5rem;
 }
 
 .metricCard.expanded .cardBody {
@@ -115,13 +120,17 @@
 .multiMetrics {
   display: flex;
   gap: 1.5rem;
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: space-between;
+  height: 100%;
 }
 
 .metricBlock {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .metricLabel {
@@ -129,23 +138,25 @@
   color: #718096;
   margin-bottom: 0.5rem;
   font-weight: 500;
+  flex-shrink: 0;
 }
 
 .metricValue {
-  font-size: 1.6rem;
-  font-weight: 400;
+  font-size: 1.8rem;
+  font-weight: 500;
   color: #2d3748;
   line-height: 1;
   margin-bottom: 0.75rem;
-  background: goldenrod;
+  background: linear-gradient(135deg, goldenrod 0%, #ffd700 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  flex-shrink: 0;
 }
 
 .metricCard.expanded .metricValue {
-  font-size: 3.5rem;
-  margin-bottom: 1.25rem;
+  font-size: 2rem;
+  margin-bottom: 1rem;
 }
 
 /* pending smaller value style */
@@ -153,10 +164,16 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   font-weight: 500;
   color: goldenrod;
   margin-bottom: 0.75rem;
+  flex-shrink: 0;
+}
+
+.metricCard.expanded .pendingValue {
+  font-size: 2rem;
+  margin-bottom: 1rem;
 }
 
 .pendingIcon {
@@ -169,6 +186,8 @@
   display: flex;
   align-items: center;
   gap: 1rem;
+  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .trendIndicator {
@@ -177,12 +196,11 @@
   gap: 0.5rem;
   background: linear-gradient(135deg, #4caf50, #66bb6a);
   color: #ffffff;
-  padding: 0.55rem 1rem;
+  padding: 0.5rem 1rem;
   border-radius: 25px;
   font-size: 0.9rem;
   font-weight: 400;
   box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
-  margin-top: 2px;
 }
 
 .trendIndicatorSmall {
@@ -198,8 +216,9 @@
   box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
 }
 
-.metricCard.expanded .trendIndicator {
-  padding: 0.75rem 1.25rem;
+.metricCard.expanded .trendIndicator,
+.metricCard.expanded .trendIndicatorSmall {
+  padding: 0.6rem 1.2rem;
   font-size: 1rem;
 }
 
@@ -211,12 +230,12 @@
   font-size: 0.9rem;
 }
 
-.trendValue {
+.trendValue,
+.trendValueSmall {
   font-weight: 400;
 }
 
 .trendValueSmall {
-  font-weight: 400;
   font-size: 0.9rem;
 }
 
@@ -233,6 +252,7 @@
 .cardFooter {
   border-top: 1px solid rgba(226, 232, 240, 0.6);
   padding-top: 1rem;
+  flex-shrink: 0;
 }
 
 .metricCard.expanded .cardFooter {
@@ -247,7 +267,7 @@
 }
 
 .progressBarSmall {
-  width: 50%;
+  flex: 1;
   height: 6px;
   background: rgba(226, 232, 240, 0.6);
   border-radius: 10px;
@@ -260,7 +280,7 @@
 
 .progressFill {
   height: 100%;
-  background: goldenrod;
+  background: linear-gradient(90deg, goldenrod 0%, #ffd700 100%);
   border-radius: 10px;
   transition: width 0.8s ease;
 }
@@ -277,15 +297,27 @@
 
   .multiMetrics {
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.5rem;
+  }
+
+  .metricBlock {
+    min-height: 120px;
   }
 
   .metricValue {
-    font-size: 2.5rem;
+    font-size: 2.2rem;
   }
 
   .metricCard.expanded .metricValue {
-    font-size: 3rem;
+    font-size: 2.5rem;
+  }
+
+  .pendingValue {
+    font-size: 2.2rem;
+  }
+
+  .metricCard.expanded .pendingValue {
+    font-size: 2.5rem;
   }
 
   .iconContainer {
@@ -305,4 +337,22 @@
   .metricCard.expanded .icon {
     font-size: 1.5rem;
   }
+}
+
+/* Ensure all metric blocks have equal height distribution */
+.metricBlock > * {
+  flex-shrink: 0;
+}
+
+.metricBlock .metricLabel {
+  flex: 0 0 auto;
+}
+
+.metricBlock .metricValue,
+.metricBlock .pendingValue {
+  flex: 0 0 auto;
+}
+
+.metricBlock .metricTrend {
+  flex: 0 0 auto;
 }

@@ -1,0 +1,115 @@
+/* Map.module.css */
+.mapContainer {
+  height: 100%;
+  min-height: 80vh;
+  width: 100%;
+  position: relative;
+}
+
+
+
+/* popup */
+.popup {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 20px;
+  min-width: 280px;
+  background: white;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  object-fit: cover;
+  border: 3px solid #f8fafc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.username {
+  font-weight: 400;
+  font-size: 18px;
+  color: #1e293b;
+  letter-spacing: -0.3px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-weight: 400;
+  width: fit-content;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.place {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #475569;
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.place::before {
+  content: '📍';
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.loadingPlace {
+  color: #94a3b8;
+  font-style: normal;
+  opacity: 0.7;
+}
+
+.loadingPlace::before {
+  content: '⏳';
+}
+
+.unknownPlace {
+  color: #94a3b8;
+}
+
+.unknownPlace::before {
+  content: '🌐';
+}
+
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+

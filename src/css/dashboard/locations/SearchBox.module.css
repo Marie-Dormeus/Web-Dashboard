@@ -1,0 +1,116 @@
+/* SearchBox.module.css */
+.searchWrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: white;
+  border-radius: 12px;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  transition: all 0.3s ease;
+  max-width: 400px;
+}
+
+.searchWrapper:focus-within {
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.15);
+  border-color: rgba(102, 126, 234, 0.5);
+  transform: translateY(-2px);
+}
+
+.searchInput {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: none;
+  flex: 1;
+  min-width: 220px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1e293b;
+  background: transparent;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.searchInput::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.searchInput:focus {
+  background: rgba(241, 245, 249, 0.5);
+}
+
+.searchBtn {
+  padding: 14px 24px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.searchBtn::before {
+  content: '🔍';
+  font-size: 16px;
+}
+
+.searchBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
+
+.searchBtn:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .searchWrapper {
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .searchInput {
+    min-width: 120px;
+    padding: 12px 14px;
+  }
+  
+  .searchBtn {
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .searchWrapper {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+  
+  .searchInput {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .searchBtn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .searchBtn::before {
+    content: '🔍 Search';
+  }
+  
+  .searchBtn span {
+    display: none;
+  }
+}
