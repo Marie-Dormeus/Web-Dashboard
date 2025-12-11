@@ -9,14 +9,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .title {
   color: #5d4037;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 400;
   margin: 0;
   background: linear-gradient(135deg, #5d4037, #8b4513);
@@ -28,41 +28,42 @@
 .activityCount {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   background: #faf6f0;
   color: blue;
-  padding: 8px 16px;
-  border-radius: 20px;
+  padding: 6px 14px;
+  border-radius: 18px;
   border: 1px solid #eba54a;
+  font-size: 0.9rem;
 }
 
 .count {
   background: #a05c2b;
   color: white;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 400;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
 }
 
 .activities {
   flex: 1;
   overflow-y: auto;
-  max-height: 400px;
-  padding-right: 8px;
+  max-height: 600px; /* Reduced from 600px */
+  padding-right: 6px;
 }
 
 .activityItem {
   display: flex;
   align-items: flex-start;
-  padding: 20px;
-  margin-bottom: 16px;
+  padding: 16px; /* Reduced from 20px */
+  margin-bottom: 12px; /* Reduced from 16px */
   background: #faf6f0;
-  border-radius: 16px;
+  border-radius: 14px; /* Reduced from 16px */
   border: 1px solid #6A0DAD;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
@@ -82,9 +83,9 @@
 }
 
 .activityItem:hover {
-  transform: translateX(8px);
+  transform: translateX(6px); /* Reduced from 8px */
   background: #f5f0e6;
-  box-shadow: 0 6px 20px rgba(175, 130, 96, 0.15);
+  box-shadow: 0 4px 16px rgba(175, 130, 96, 0.15); /* Reduced from 6px 20px */
 }
 
 .activityItem:hover::before {
@@ -105,12 +106,12 @@
 }
 
 .activityIcon {
-  font-size: 1.4rem;
-  margin-right: 16px;
-  padding: 12px;
-  border-radius: 14px;
-  min-width: 52px;
-  height: 52px;
+  font-size: 1.2rem; /* Reduced from 1.4rem */
+  margin-right: 14px; /* Reduced from 16px */
+  padding: 10px; /* Reduced from 12px */
+  border-radius: 12px; /* Reduced from 14px */
+  min-width: 46px; /* Reduced from 52px */
+  height: 46px; /* Reduced from 52px */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -118,7 +119,7 @@
 }
 
 .activityItem:hover .activityIcon {
-  transform: scale(1.1);
+  transform: scale(1.05); /* Reduced from 1.1 */
 }
 
 .activityContent {
@@ -130,21 +131,21 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
-  gap: 12px;
+  margin-bottom: 5px; /* Reduced from 6px */
+  gap: 10px; /* Reduced from 12px */
 }
 
 .activityType {
   color: #6A0DAD;
   font-weight: 400;
-  font-size: 0.95rem;
-  line-height: 1.3;
+  font-size: 0.9rem; /* Reduced from 0.95rem */
+  line-height: 1.2; /* Reduced from 1.3 */
   flex: 1;
 }
 
 .statusDot {
-  width: 8px;
-  height: 8px;
+  width: 7px; /* Reduced from 8px */
+  height: 7px; /* Reduced from 8px */
   border-radius: 50%;
   flex-shrink: 0;
   animation: pulse 2s infinite;
@@ -158,22 +159,22 @@
 
 .activityDescription {
   color: #6f4a3c;
-  font-size: 0.875rem;
-  margin-bottom: 6px;
-  line-height: 1.4;
+  font-size: 0.85rem; /* Reduced from 0.875rem */
+  margin-bottom: 5px; /* Reduced from 6px */
+  line-height: 1.3; /* Reduced from 1.4 */
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .activityTime {
   color: #a1887f;
-  font-size: 0.75rem;
+  font-size: 0.7rem; /* Reduced from 0.75rem */
   font-weight: 500;
 }
 
 .footer {
-  margin-top: 24px;
-  padding-top: 20px;
+  margin-top: 20px; /* Reduced from 24px */
+  padding-top: 16px; /* Reduced from 20px */
   border-top: 1px solid #f0e6d2;
   text-align: center;
 }
@@ -182,22 +183,23 @@
   background: #6A0DAD;
   color: white;
   border: none;
-  padding: 14px 28px;
-  border-radius: 25px;
+  padding: 12px 24px; /* Reduced from 14px 28px */
+  border-radius: 22px; /* Reduced from 25px */
   font-weight: 400;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px; /* Reduced from 8px */
   margin: 0 auto;
-  min-width: 180px;
+  min-width: 160px; /* Reduced from 180px */
   justify-content: center;
+  font-size: 0.9rem; /* Added to reduce font size */
 }
 
 .viewAllButton:hover {
-  transform: translateY(-3px);
-  gap: 12px;
+  transform: translateY(-2px); /* Reduced from -3px */
+  gap: 8px; /* Reduced from 12px */
 }
 
 .buttonIcon {
@@ -205,22 +207,22 @@
 }
 
 .viewAllButton:hover .buttonIcon {
-  transform: translateX(4px);
+  transform: translateX(3px); /* Reduced from 4px */
 }
 
 /* Scrollbar Styling */
 .activities::-webkit-scrollbar {
-  width: 6px;
+  width: 5px; /* Reduced from 6px */
 }
 
 .activities::-webkit-scrollbar-track {
   background: #f1e9e0;
-  border-radius: 10px;
+  border-radius: 8px; /* Reduced from 10px */
 }
 
 .activities::-webkit-scrollbar-thumb {
   background: linear-gradient(to bottom, #d4a574, #a05c2b);
-  border-radius: 10px;
+  border-radius: 8px; /* Reduced from 10px */
 }
 
 .activities::-webkit-scrollbar-thumb:hover {
@@ -230,17 +232,21 @@
 /* iPad and Tablet Responsive */
 @media (max-width: 1200px) {
   .activityItem {
-    padding: 18px;
-    margin-bottom: 14px;
-    border-radius: 14px;
+    padding: 14px; /* Reduced from 18px */
+    margin-bottom: 10px; /* Reduced from 14px */
+    border-radius: 12px; /* Reduced from 14px */
   }
   
   .activityIcon {
-    font-size: 1.3rem;
-    padding: 10px;
-    min-width: 48px;
-    height: 48px;
-    margin-right: 14px;
+    font-size: 1.1rem; /* Reduced from 1.3rem */
+    padding: 8px; /* Reduced from 10px */
+    min-width: 42px; /* Reduced from 48px */
+    height: 42px; /* Reduced from 48px */
+    margin-right: 12px; /* Reduced from 14px */
+  }
+  
+  .activities {
+    max-height: 350px; /* Reduced from original responsive value */
   }
 }
 
@@ -248,7 +254,7 @@
   .header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 10px; /* Reduced from 12px */
   }
   
   .activityCount {
@@ -256,50 +262,54 @@
   }
   
   .activities {
-    max-height: 350px;
+    max-height: 300px; /* Reduced from 350px */
   }
 }
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
   .title {
-    font-size: 1.25rem;
+    font-size: 1.1rem; /* Reduced from 1.25rem */
   }
   
   .activityItem {
-    padding: 16px;
-    margin-bottom: 12px;
+    padding: 14px; /* Reduced from 16px */
+    margin-bottom: 10px; /* Reduced from 12px */
     border-radius: 12px;
   }
   
   .activityIcon {
-    font-size: 1.2rem;
+    font-size: 1rem; /* Reduced from 1.2rem */
     padding: 8px;
-    min-width: 44px;
-    height: 44px;
+    min-width: 40px; /* Reduced from 44px */
+    height: 40px; /* Reduced from 44px */
     margin-right: 12px;
   }
   
   .activityType {
-    font-size: 0.9rem;
+    font-size: 0.85rem; /* Reduced from 0.9rem */
   }
   
   .activityDescription {
-    font-size: 0.85rem;
+    font-size: 0.8rem; /* Reduced from 0.85rem */
   }
   
   .viewAllButton {
-    padding: 12px 24px;
-    min-width: 160px;
-    font-size: 0.9rem;
+    padding: 10px 20px; /* Reduced from 12px 24px */
+    min-width: 140px; /* Reduced from 160px */
+    font-size: 0.85rem; /* Reduced from 0.9rem */
+  }
+  
+  .activities {
+    max-height: 280px; /* Reduced from 300px */
   }
 }
 
 @media (max-width: 480px) {
   .activityItem {
-    padding: 14px;
+    padding: 12px; /* Reduced from 14px */
     flex-direction: column;
-    gap: 12px;
+    gap: 10px; /* Reduced from 12px */
   }
   
   .activityIcon {
@@ -312,6 +322,6 @@
   }
   
   .activities {
-    max-height: 300px;
+    max-height: 250px; /* Reduced from 300px */
   }
 }

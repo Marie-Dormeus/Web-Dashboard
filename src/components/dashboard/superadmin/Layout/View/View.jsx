@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
 
-const pageDisplaySize = 5; // show 5 users per UI page (never more)
+const pageDisplaySize = 100; // show 5 users per UI page (never more)
 
 const formatDate = (iso) => {
   if (!iso) return "";

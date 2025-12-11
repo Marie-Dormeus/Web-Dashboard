@@ -4,10 +4,18 @@ import styles from "@/css/dashboard/locations/SearchBox.module.css";
 
 export default function SearchBox({ onSearch }) {
   const [q, setQ] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-    onSearch(q);
+    setLoading(true);
+
+    try {
+      // If onSearch returns a promise (async function), await it
+      await onSearch(q);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -17,8 +25,16 @@ export default function SearchBox({ onSearch }) {
         placeholder="Search username or phone..."
         value={q}
         onChange={(e) => setQ(e.target.value)}
+        disabled={loading}
       />
-      <button className={styles.searchBtn} type="submit">Search</button>
+      
+      <button
+        className={styles.searchBtn}
+        type="submit"
+        disabled={loading}
+      >
+        {loading ? "Searching..." : "Search"}
+      </button>
     </form>
   );
 }
