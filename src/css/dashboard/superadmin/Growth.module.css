@@ -62,7 +62,7 @@
 }
 
 .subtitle {
-  color: #666;
+  color: #000000;
   font-size: 0.9rem;
   font-weight: 400;
   margin: 0;
@@ -135,7 +135,7 @@
 }
 
 .statValue {
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 400;
   color: #1a1a2e;
   line-height: 1;
@@ -143,7 +143,7 @@
 
 .statLabel {
   font-size: 0.8rem;
-  color: #666;
+  color: #040404;
   font-weight: 400;
   opacity: 0.8;
 }
@@ -623,7 +623,7 @@
   transform: translateY(4px);
 }
 
-.dayLabel {
+.monthLabel {
   color: #1a1a2e;
   font-size: 0.85rem;
   font-weight: 400;

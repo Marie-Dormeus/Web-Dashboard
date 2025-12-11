@@ -18,7 +18,6 @@ const Growth = ({ isSidebarCollapsed }) => {
   const chartRef = useRef(null);
   const [chartInnerHeight, setChartInnerHeight] = useState(180);
 
-  // Calculate metrics when data changes
   useEffect(() => {
     if (counts.length > 0) {
       const total = counts.reduce((sum, count) => sum + count, 0);
@@ -31,12 +30,19 @@ const Growth = ({ isSidebarCollapsed }) => {
         count: maxCount
       });
 
-      // Determine trend (compare last 3 days average vs first 3 days)
+      // Determine simple trend (compare last 3 months avg vs first 3 months avg)
       if (counts.length >= 6) {
-        const recentAvg = (counts[counts.length-1] + counts[counts.length-2] + counts[counts.length-3]) / 3;
+        const n = counts.length;
+        const recentAvg = (counts[n-1] + counts[n-2] + counts[n-3]) / 3;
         const earlyAvg = (counts[0] + counts[1] + counts[2]) / 3;
         setTrendDirection(recentAvg > earlyAvg ? "up" : recentAvg < earlyAvg ? "down" : "neutral");
+      } else {
+        setTrendDirection("neutral");
       }
+    } else {
+      setTotalSignups(0);
+      setPeakDay({ day: "", count: 0 });
+      setTrendDirection("neutral");
     }
   }, [counts, labels]);
 
@@ -76,12 +82,12 @@ const Growth = ({ isSidebarCollapsed }) => {
           return;
         }
         const data = await res.json();
-        
+
         if (!mounted) return;
 
         const newLabels = Array.isArray(data.labels) ? data.labels : [];
         const newCounts = Array.isArray(data.counts) ? data.counts : [];
-        
+
         setLabels(newLabels);
         setCounts(newCounts);
 
@@ -96,7 +102,7 @@ const Growth = ({ isSidebarCollapsed }) => {
               if (mounted) setRawRows(rawJson);
             }
           } catch (err) {
-            console.debug("DEBUG /growth/raw error:", err);
+            // ignore if raw endpoint not present
           }
         }
       } catch (e) {
@@ -135,28 +141,18 @@ const Growth = ({ isSidebarCollapsed }) => {
     return "gradient-green";
   };
 
-  const getDayOfWeek = (label) => {
-    const date = new Date(label);
-    return date.toLocaleDateString('en-US', { weekday: 'short' });
-  };
-
-  const formatDateLabel = (label) => {
-    const date = new Date(label);
-    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  };
+  const formatMonthLabel = (label) => label; // backend supplies "Jan 2025"
 
   return (
     <div className={`${styles.container} ${isSidebarCollapsed ? styles.expanded : ""}`}>
-      {/* Header with title and stats */}
       <div className={styles.header}>
         <div className={styles.titleSection}>
           <div className={styles.titleWrapper}>
             <h1 className={styles.title}>User Growth Analytics</h1>
-            <p className={styles.subtitle}>Daily signups over the past week</p>
+            <p className={styles.subtitle}>Monthly signups for the last 8 months</p>
           </div>
         </div>
 
-        {/* Stats Overview */}
         <div className={styles.statsOverview}>
           <div className={styles.statCard}>
             <div className={`${styles.statIcon} ${styles.totalIcon}`}>📈</div>
@@ -170,7 +166,7 @@ const Growth = ({ isSidebarCollapsed }) => {
             <div className={`${styles.statIcon} ${styles.peakIcon}`}>👑</div>
             <div className={styles.statContent}>
               <div className={styles.statValue}>{peakDay.count}</div>
-              <div className={styles.statLabel}>Peak ({peakDay.day ? formatDateLabel(peakDay.day) : 'N/A'})</div>
+              <div className={styles.statLabel}>Peak ({peakDay.day || 'N/A'})</div>
             </div>
           </div>
           
@@ -188,7 +184,6 @@ const Growth = ({ isSidebarCollapsed }) => {
         </div>
       </div>
 
-      {/* Main Chart Area */}
       <div className={styles.chartArea}>
         {loading ? (
           <div className={styles.loadingState}>
@@ -211,12 +206,11 @@ const Growth = ({ isSidebarCollapsed }) => {
         ) : labels.length === 0 ? (
           <div className={styles.emptyState}>
             <div className={styles.emptyIcon}>📊</div>
-            <div className={styles.emptyText}>No signups in the last 7 days</div>
+            <div className={styles.emptyText}>No signups in the selected months</div>
             <div className={styles.emptySubtext}>Start promoting your platform to see growth!</div>
           </div>
         ) : (
           <div className={styles.chartWrapper}>
-            {/* Chart Grid Lines */}
             <div className={styles.chartGrid}>
               {[0, 25, 50, 75, 100].map((percent, i) => (
                 <div key={i} className={styles.gridLine}>
@@ -226,17 +220,16 @@ const Growth = ({ isSidebarCollapsed }) => {
               ))}
             </div>
 
-            {/* Chart Bars */}
             <div className={styles.chart} ref={chartRef}>
               {labels.map((lbl, idx) => {
                 const heightPx = pixelHeights[idx] ?? 4;
                 const count = counts[idx] ?? 0;
                 const isMax = count === Math.max(...counts);
                 const isActive = activeIndex === idx;
-                const dayOfWeek = getDayOfWeek(lbl);
+                const monthLabel = formatMonthLabel(lbl);
                 const gradientClass = getGradientForIndex(idx, count);
-                const yesterdayCount = idx > 0 ? counts[idx - 1] : null;
-                const change = yesterdayCount !== null ? count - yesterdayCount : null;
+                const prevCount = idx > 0 ? counts[idx - 1] : null;
+                const change = prevCount !== null ? count - prevCount : null;
 
                 return (
                   <div 
@@ -245,11 +238,9 @@ const Growth = ({ isSidebarCollapsed }) => {
                     onMouseEnter={() => setActiveIndex(idx)}
                     onMouseLeave={() => setActiveIndex(null)}
                   >
-                    {/* Bar Tooltip */}
                     <div className={`${styles.barTooltip} ${isActive ? styles.tooltipVisible : ''}`}>
                       <div className={styles.tooltipHeader}>
-                        <span className={styles.tooltipDay}>{dayOfWeek}</span>
-                        <span className={styles.tooltipDate}>{formatDateLabel(lbl)}</span>
+                        <span className={styles.tooltipDate}>{monthLabel}</span>
                       </div>
                       <div className={styles.tooltipContent}>
                         <div className={styles.tooltipStat}>
@@ -273,13 +264,11 @@ const Growth = ({ isSidebarCollapsed }) => {
                       </div>
                     </div>
 
-                    {/* Bar Count Display */}
                     <div className={`${styles.barCount} ${isActive ? styles.countActive : ''} ${isMax ? styles.peakCount : ''}`}>
                       {count}
                       {isMax && <span className={styles.crownIcon}>👑</span>}
                     </div>
 
-                    {/* Bar Container */}
                     <div className={styles.barContainer}>
                       <div 
                         className={`${styles.barOuter} ${isMax ? styles.peakBar : ''}`}
@@ -293,28 +282,22 @@ const Growth = ({ isSidebarCollapsed }) => {
                             transitionDelay: `${idx * 50}ms`
                           }}
                         >
-                          {/* Bar Pattern */}
                           <div className={styles.barPattern}></div>
-                          {/* Bar Shine */}
                           <div className={styles.barShine}></div>
                         </div>
                         
-                        {/* Bar Base */}
                         <div className={styles.barBase}></div>
                       </div>
                     </div>
 
-                    {/* Bar Label */}
                     <div className={`${styles.barLabel} ${isActive ? styles.labelActive : ''}`}>
-                      <span className={styles.dayLabel}>{dayOfWeek}</span>
-                      <span className={styles.dateLabel}>{formatDateLabel(lbl)}</span>
+                      <span className={styles.monthLabel}>{monthLabel}</span>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            {/* Chart Footer */}
             <div className={styles.chartFooter}>
               <div className={styles.chartLegend}>
                 <div className={styles.legendItem}>
@@ -335,7 +318,6 @@ const Growth = ({ isSidebarCollapsed }) => {
         )}
       </div>
 
-      {/* Enhanced Debug Panel */}
       {rawRows && (
         <div className={styles.enhancedDebugPanel}>
           <div className={styles.debugHeader}>
@@ -356,13 +338,13 @@ const Growth = ({ isSidebarCollapsed }) => {
               </div>
               <div className={styles.debugItem}>
                 <span className={styles.debugLabel}>Time Range:</span>
-                <span className={styles.debugValue}>Last 7 days</span>
+                <span className={styles.debugValue}>Last 8 months</span>
               </div>
             </div>
             <pre className={styles.debugPre}>{JSON.stringify(rawRows, null, 2)}</pre>
             <div className={styles.debugNote}>
               <span className={styles.noteIcon}>ℹ️</span>
-              If all counts are zero, check database timezone settings and created_at timestamps.
+              If counts are zero, check DB `created_at` timestamps and timezone handling.
             </div>
           </div>
         </div>
