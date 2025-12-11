@@ -15,17 +15,16 @@ public class AnalyticsController {
     }
 
     /**
-     * GET /api/analytics/growth?filter=Today
-     * filter must be one of the select values: Today, Yesterday, Last 7 Days, Last 14 days, Last 30 Days, Last 60 Days,
-     * Last 90 Days, Last 6 Months, Last Year
+     * GET /api/analytics/growth
+     * Returns daily signup growth data for the last 7 days (including today).
      *
      * Requires authentication (JWT in Authorization header)
      */
     @GetMapping("/growth")
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<?> getGrowth(@RequestParam(name = "filter", defaultValue = "Last 7 Days") String filter) {
+    public ResponseEntity<?> getGrowth() {
         try {
-            AnalyticsService.GrowthResult res = analytics.computeGrowth(filter);
+            AnalyticsService.GrowthResult res = analytics.computeGrowthLast7Days();
             return ResponseEntity.ok(res);
         } catch (Exception ex) {
             ex.printStackTrace();
