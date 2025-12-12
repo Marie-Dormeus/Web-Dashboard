@@ -19,6 +19,13 @@ public class UsersService {
         public Boolean isActive;
         public Instant createdAt;
         public int matches;
+
+        // new:
+        public String profileImageUrl; // value from DB (likely a filename)
+        public String gender;          // e.g. "male", "female", "other"
+
+        // verified field added
+        public Boolean isVerified;
     }
 
     public static class UsersResult {
@@ -106,7 +113,8 @@ public class UsersService {
         WhereSpec where = buildWhere(filter);
 
         // select with per-row subquery to count matches (MATCHED)
-        String sql = "SELECT u.id, u.phone_number, u.username, u.is_active, u.created_at, " +
+        // include profile_image_url, gender and is_verified
+        String sql = "SELECT u.id, u.phone_number, u.username, u.is_active, u.created_at, u.profile_image_url, u.gender, u.is_verified, " +
                 "(SELECT COALESCE(COUNT(*),0) FROM hookup.matches m WHERE (m.initiator_id = u.id OR m.target_id = u.id) AND m.status = 'MATCHED') AS matches_count " +
                 "FROM hookup.users u " +
                 "WHERE " + where.sql + " " +
@@ -144,6 +152,17 @@ public class UsersService {
             } else {
                 ur.createdAt = null;
             }
+
+            // new fields
+            Object imgObj = r.get("profile_image_url");
+            ur.profileImageUrl = imgObj == null ? null : imgObj.toString();
+
+            Object genderObj = r.get("gender");
+            ur.gender = genderObj == null ? null : genderObj.toString();
+
+            Object verifiedObj = r.get("is_verified");
+            ur.isVerified = verifiedObj == null ? null : Boolean.valueOf(verifiedObj.toString());
+
             Object mObj = r.get("matches_count");
             ur.matches = mObj == null ? 0 : ((Number) mObj).intValue();
 

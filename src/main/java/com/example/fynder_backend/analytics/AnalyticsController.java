@@ -16,7 +16,7 @@ public class AnalyticsController {
 
     /**
      * GET /api/analytics/growth
-     * Returns daily signup growth data for the last 7 days (including today).
+     * Returns monthly signup growth data for the most recent 8 months (including current month).
      *
      * Requires authentication (JWT in Authorization header)
      */
@@ -24,7 +24,7 @@ public class AnalyticsController {
     @PreAuthorize("isAuthenticated()")
     public ResponseEntity<?> getGrowth() {
         try {
-            AnalyticsService.GrowthResult res = analytics.computeGrowthLast7Days();
+            AnalyticsService.GrowthResult res = analytics.computeGrowthLast8Months();
             return ResponseEntity.ok(res);
         } catch (Exception ex) {
             ex.printStackTrace();

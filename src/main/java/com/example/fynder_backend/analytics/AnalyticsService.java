@@ -32,25 +32,26 @@ public class AnalyticsService {
         public String peakLabel;
         public String bestLabel; // best period label
         public boolean trendUp; // overall up or down
-        public String bucketUnit; // "day"
+        public String bucketUnit; // "month"
         public Instant start;
         public Instant end;
     }
 
     /**
-     * Compute daily signup growth for the last 7 days (including today).
-     * Returns labels (short day + mm/dd), counts per day, and simple stats.
+     * Compute monthly signup growth for the last 8 months (including current month).
+     * Returns labels like "Jan 2025" and counts per month (oldest -> newest).
      */
-    public GrowthResult computeGrowthLast7Days() {
+    public GrowthResult computeGrowthLast8Months() {
         ZoneId zone = ZoneId.systemDefault();
         LocalDate today = LocalDate.now(zone);
 
-        // include today and previous 6 days -> 7 days total
-        LocalDateTime startLDT = today.minusDays(6).atStartOfDay();
+        // start at first day of month 7 months ago -> total 8 months including current
+        LocalDate firstOfThisMonth = today.withDayOfMonth(1);
+        LocalDateTime startLDT = firstOfThisMonth.minusMonths(7).atStartOfDay();
         Instant startInstant = startLDT.atZone(zone).toInstant();
         Instant endInstant = ZonedDateTime.now(zone).toInstant();
 
-        String intervalSql = "'1 day'";
+        String intervalSql = "'1 month'";
 
         String sql = String.format(
                 "SELECT gs AS bucket_start, COUNT(u.id) AS cnt " +
@@ -62,23 +63,32 @@ public class AnalyticsService {
                 Timestamp.from(startInstant),
                 Timestamp.from(endInstant));
 
+        // Build canonical 8-month buckets (oldest -> newest)
         List<Bucket> buckets = new ArrayList<>();
+        ZonedDateTime cur = startLDT.atZone(zone);
+        for (int i = 0; i < 8; i++) {
+            Bucket b = new Bucket();
+            b.start = cur.toInstant();
+            b.end = cur.plusMonths(1).toInstant();
+            ZonedDateTime z = b.start.atZone(zone);
+            String label = z.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH) + " " + z.getYear();
+            b.label = label;
+            b.count = 0L;
+            buckets.add(b);
+            cur = cur.plusMonths(1);
+        }
+
+        // Map DB rows into these buckets by matching start instant (exact match)
         for (Map<String, Object> row : rows) {
             Timestamp ts = (Timestamp) row.get("bucket_start");
             long cnt = ((Number) row.get("cnt")).longValue();
-            Bucket b = new Bucket();
-            b.start = ts.toInstant();
-
-            // end is start + 1 day
-            b.end = b.start.plus(Duration.ofDays(1));
-            b.count = cnt;
-
-            ZonedDateTime z = b.start.atZone(zone);
-            String label = z.getDayOfWeek().getDisplayName(TextStyle.SHORT, Locale.ENGLISH)
-                    + " " + String.format("%02d/%02d", z.getMonthValue(), z.getDayOfMonth());
-            b.label = label;
-
-            buckets.add(b);
+            Instant rowStart = ts.toInstant();
+            for (Bucket b : buckets) {
+                if (b.start.equals(rowStart)) {
+                    b.count = cnt;
+                    break;
+                }
+            }
         }
 
         GrowthResult result = new GrowthResult();
@@ -89,7 +99,7 @@ public class AnalyticsService {
             if (b.count > max) max = b.count;
         }
 
-        result.bucketUnit = "day";
+        result.bucketUnit = "month";
         result.start = startInstant;
         result.end = endInstant;
 
@@ -109,7 +119,7 @@ public class AnalyticsService {
         result.totalGrowthPercent = Math.round(growthPct * 100.0) / 100.0;
         result.trendUp = result.totalGrowthPercent >= 0;
 
-        // Peak performance (highest single bucket)
+        // Peak month
         long peak = -1;
         String peakLabel = "";
         for (int i = 0; i < buckets.size(); i++) {
