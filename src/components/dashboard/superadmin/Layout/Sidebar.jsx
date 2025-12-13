@@ -43,17 +43,17 @@ const Sidebar = ({ onToggle, isCollapsed }) => {
       name: 'Main',
       items: [
         { name: 'Dashboard', icon: faChartLine, path: '/superadmin/dashboard' },
-        { name: 'Analytics', icon: faChartBar, path: '/fyndr/analytics' }
+        { name: 'Analytics', icon: faChartBar, path: '/superadmin/analytics' }
       ]
     },
     {
       name: 'Management',
       items: [
         { name: 'Users', icon: faUsers, path: '/superadmin/users' },
-        { name: 'Night Pass', icon: faGlassMartiniAlt , path: '/fyndr/nightpass' },
-        { name: 'Serious Badge', icon: faRing , path: '/fyndr/seriousbadge' },
+        { name: 'Night Pass', icon: faGlassMartiniAlt , path: '/superadmin/nightpass' },
+        { name: 'Serious Badge', icon: faRing , path: '/superadmin/seriousbadge' },
         { name: 'Roles & Permissions', icon: faUserCircle, path: '/superadmin/profile' },
-        { name: 'Location', icon: faMapMarkerAlt, path: '/fyndr/location/' }
+        { name: 'Location', icon: faMapMarkerAlt, path: '/superadmin/location/' }
       ]
     },
     {

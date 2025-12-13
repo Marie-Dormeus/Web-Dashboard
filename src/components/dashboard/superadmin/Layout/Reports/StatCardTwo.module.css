@@ -1,0 +1,340 @@
+/* StatCardTwo.module.css */
+.container {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titleSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleIcon {
+  font-size: 24px;
+  color: #10b981;
+}
+
+.title {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+}
+
+.timeRangeSelector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.selectorIcon {
+  font-size: 16px;
+  color: #64748b;
+}
+
+.select {
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  color: #475569;
+  cursor: pointer;
+  outline: none;
+  font-weight: 400;
+}
+
+.select:focus {
+  outline: none;
+}
+
+.statsOverview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.statCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.statIcon {
+  font-size: 24px;
+}
+
+.statLabel {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.statValue {
+  margin: 4px 0 0 0;
+  font-size: 18px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.progressGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.progressItem {
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.progressLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #475569;
+  font-weight: 400;
+}
+
+.labelIcon {
+  font-size: 16px;
+}
+
+.progressStats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avgValue {
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.trend {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 400;
+}
+
+.trendUp {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.trendDown {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.progressBar {
+  height: 8px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 16px 0;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  border-radius: 4px;
+}
+
+.progressFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.totalLabel {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.totalValue {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.summaryIcon {
+  font-size: 20px;
+}
+
+.summaryLabel {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.summaryValue {
+  margin: 4px 0 0 0;
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+/* Loading, Error, Empty States */
+.loadingState {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #10b981;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorState, .emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.errorIcon, .emptyIcon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.errorState p, .emptyState p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .controls {
+    justify-content: flex-start;
+  }
+  
+  .statsOverview {
+    grid-template-columns: 1fr;
+  }
+  
+  .progressHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .progressStats {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .progressFooter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .statsOverview {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

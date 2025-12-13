@@ -1,0 +1,355 @@
+/* StatCardFour.module.css */
+.container {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titleSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleIcon {
+  font-size: 24px;
+  color: #f59e0b;
+}
+
+.title {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.summarySection {
+  display: flex;
+  gap: 12px;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.summaryIcon {
+  font-size: 20px;
+}
+
+.summaryLabel {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.summaryValue {
+  margin: 4px 0 0 0;
+  font-size: 18px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ageGroups {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr 1.5fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 2px solid #e2e8f0;
+  min-width: 600px;
+}
+
+.headerCell {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tableBody {
+  min-width: 600px;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 2fr 1.5fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f1f5f9;
+  align-items: center;
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.ageCell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ageInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ageIcon {
+  font-size: 20px;
+}
+
+.ageBracket {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 400;
+}
+
+.ageProgress {
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ageProgressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  border-radius: 2px;
+}
+
+.userCell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.userCount {
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.userPercentage {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.spendCell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.spendAmount {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.spendProgress {
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.spendProgressBar {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+  border-radius: 2px;
+}
+
+.avgCell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.avgAmount {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.avgIndicator {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #475569;
+}
+
+.insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.insightCard {
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.insightHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.insightIcon {
+  font-size: 20px;
+  color: #f59e0b;
+}
+
+.insightTitle {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  font-weight: 400;
+}
+
+.insightValue {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.insightDescription {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* Loading, Error, Empty States */
+.loadingState {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #f59e0b;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorState, .emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.errorIcon, .emptyIcon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.errorState p, .emptyState p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .summarySection {
+    justify-content: space-between;
+  }
+  
+  .ageGroups {
+    margin: 0 -20px;
+    padding: 0 20px;
+  }
+  
+  .tableHeader {
+    min-width: 500px;
+  }
+  
+  .tableBody {
+    min-width: 500px;
+  }
+  
+  .insights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .tableHeader {
+    min-width: 550px;
+  }
+  
+  .tableBody {
+    min-width: 550px;
+  }
+}

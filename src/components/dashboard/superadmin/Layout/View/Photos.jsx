@@ -52,7 +52,7 @@ export default function Photos({ open = false, photos = [], username = "", onClo
           <div className={styles.photosHeader}>
             <div className={styles.photosTitleContainer}>
               <h2 className={styles.photosTitle}>
-                {username || "User"} Photos
+                {username || "User"} pictures
               </h2>
               <p className={styles.photosSubtitle}>
                 View and manage user photos

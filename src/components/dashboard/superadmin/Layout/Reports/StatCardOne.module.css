@@ -1,0 +1,277 @@
+/* StatCardOne.module.css */
+.container {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titleSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleIcon {
+  font-size: 24px;
+  color: #3b82f6;
+}
+
+.title {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.summarySection {
+  display: flex;
+  gap: 12px;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.summaryIcon {
+  font-size: 20px;
+}
+
+.summaryLabel {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.summaryValue {
+  margin: 4px 0 0 0;
+  font-size: 18px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.chartContainer {
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.chart {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-width: 500px;
+  height: 200px;
+  padding: 0 8px;
+  position: relative;
+}
+
+.chart::before {
+  content: '';
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #e2e8f0;
+  z-index: 1;
+}
+
+.barColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.barValue {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+
+.barWrapper {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  width: 24px;
+}
+
+.bar {
+  width: 100%;
+  background: linear-gradient(to top, #3b82f6, #60a5fa);
+  border-radius: 4px 4px 0 0;
+  transition: height 0.3s ease;
+  position: relative;
+}
+
+.bar::after {
+  content: attr(data-count);
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #475569;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.bar:hover::after {
+  opacity: 1;
+}
+
+.barLabel {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 8px;
+  text-align: center;
+  font-weight: 400;
+}
+
+.insights {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.insightItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.insightIcon {
+  font-size: 20px;
+}
+
+.insightLabel {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.insightValue {
+  margin: 4px 0 0 0;
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.trendUp {
+  color: #10b981;
+}
+
+.trendDown {
+  color: #ef4444;
+}
+
+.loadingState {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorState, .emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.errorIcon, .emptyIcon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.errorState p, .emptyState p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .summarySection {
+    justify-content: space-between;
+  }
+  
+  .chart {
+    min-width: 300px;
+    height: 180px;
+  }
+  
+  .insights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .chart {
+    min-width: 400px;
+  }
+}

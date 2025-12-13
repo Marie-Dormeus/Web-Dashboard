@@ -1,0 +1,327 @@
+/* StatCardThree.module.css */
+.container {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+  height: 100%;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.titleSection {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.titleIcon {
+  font-size: 24px;
+  color: #8b5cf6;
+}
+
+.title {
+  margin: 0 0 4px 0;
+  font-size: 20px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.summarySection {
+  display: flex;
+  gap: 12px;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.summaryIcon {
+  font-size: 20px;
+}
+
+.summaryLabel {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.summaryValue {
+  margin: 4px 0 0 0;
+  font-size: 18px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.distribution {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.distributionHeader {
+  margin-bottom: 20px;
+}
+
+.distributionTitle {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #475569;
+  font-weight: 400;
+}
+
+.distributionSubtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.genderCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.genderCard {
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.genderHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.genderIconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.genderIcon {
+  font-size: 24px;
+}
+
+.genderInfo {
+  flex: 1;
+}
+
+.genderName {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #1e293b;
+  font-weight: 400;
+  text-transform: capitalize;
+}
+
+.genderStats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.genderCount {
+  font-size: 14px;
+  color: #475569;
+  font-weight: 400;
+}
+
+.genderPercentage {
+  font-size: 12px;
+  color: #64748b;
+  background: #e2e8f0;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 400;
+}
+
+.spendingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.spendingItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spendingLabel {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+.spendingValue {
+  font-size: 14px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.progressBar {
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+  border-radius: 2px;
+}
+
+.insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.insightCard {
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.insightHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.insightIcon {
+  font-size: 20px;
+  color: #8b5cf6;
+}
+
+.insightTitle {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  font-weight: 400;
+}
+
+.insightValue {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  color: #1e293b;
+  font-weight: 400;
+}
+
+.insightDescription {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 400;
+}
+
+/* Loading, Error, Empty States */
+.loadingState {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #e2e8f0;
+  border-top-color: #8b5cf6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.errorState, .emptyState {
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+}
+
+.errorIcon, .emptyIcon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.errorState p, .emptyState p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+  
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .summarySection {
+    justify-content: space-between;
+  }
+  
+  .genderCards {
+    grid-template-columns: 1fr;
+  }
+  
+  .insights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .genderCards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

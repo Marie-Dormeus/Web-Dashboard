@@ -1,0 +1,106 @@
+/* Stats.module.css */
+.statsContainer {
+  width: 100%;
+  padding: 20px;
+  background: #f8fafc;
+  min-height: 100vh;
+}
+
+.header {
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.pageTitle {
+  color: #0f172a;
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pageSubtitle {
+  color: #64748b;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.statsColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.gridSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionTitle {
+  color: #334155;
+  font-size: 20px;
+  font-weight: 400;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gridRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Responsive Grid */
+@media (min-width: 768px) {
+  .gridRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .gridRow:first-child {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .statsContainer {
+    padding: 32px;
+  }
+  
+  .pageTitle {
+    font-size: 32px;
+  }
+  
+  .gridRow {
+    gap: 24px;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+  .statsContainer {
+    padding: 16px;
+  }
+  
+  .pageTitle {
+    font-size: 24px;
+    gap: 8px;
+  }
+  
+  .sectionTitle {
+    font-size: 18px;
+  }
+}
+
+/* iPad specific */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .gridRow {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}

@@ -3,7 +3,7 @@ import React from 'react';
 
 import ClientOnly from '@/context/ClientOnly';
 import AuthGate from '@/context/AuthGate';
-import SeriousBadge from '@/components/dashboard/superadmin/Layout/SeriousBadge';
+import SeriousBadge from '@/components/dashboard/assistant/Layout/SeriousBadge';
 
 export default function NightpassPage() {
   return (

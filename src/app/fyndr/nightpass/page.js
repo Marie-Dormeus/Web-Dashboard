@@ -2,7 +2,7 @@
 import React from 'react';
 import ClientOnly from '@/context/ClientOnly';
 import AuthGate from '@/context/AuthGate';
-import NightPass from '@/components/dashboard/superadmin/Layout/NightPass';
+import NightPass from '@/components/dashboard/assistant/Layout/NightPass';
 
 export default function NightpassPage() {
   return (
