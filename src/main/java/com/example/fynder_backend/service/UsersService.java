@@ -12,6 +12,8 @@ public class UsersService {
 
     private final JdbcTemplate jdbc;
 
+    private static final String UPLOADS_BASE = "https://app.fyndr.live/uploads/";
+
     public static class UserRow {
         public Long id;
         public String phoneNumber;   // replaced email with phoneNumber
@@ -26,6 +28,19 @@ public class UsersService {
 
         // verified field added
         public Boolean isVerified;
+    }
+
+    // DTO for photo returned by the service
+    public static class PhotoRow {
+        public String photoUrl; // stored value from DB
+        public String fullUrl;  // UPLOADS_BASE + photoUrl
+
+        public PhotoRow() {}
+
+        public PhotoRow(String photoUrl, String fullUrl) {
+            this.photoUrl = photoUrl;
+            this.fullUrl = fullUrl;
+        }
     }
 
     public static class UsersResult {
@@ -176,5 +191,25 @@ public class UsersService {
         res.totalCount = total == null ? 0 : total.longValue();
 
         return res;
+    }
+
+    /**
+     * Retrieve all photos for a given user id.
+     * Returns list of PhotoRow (photoUrl and fullUrl).
+     */
+    public List<PhotoRow> getUserPhotos(long userId) {
+        String sql = "SELECT photo_url FROM hookup.user_photos WHERE user_id = ? ORDER BY photo_url";
+        List<Map<String, Object>> rows = jdbc.queryForList(sql, new Object[]{userId});
+        List<PhotoRow> out = new ArrayList<>();
+        for (Map<String, Object> r : rows) {
+            Object p = r.get("photo_url");
+            if (p == null) continue;
+            String photoUrl = p.toString();
+            String fullUrl = photoUrl.startsWith("http://") || photoUrl.startsWith("https://")
+                    ? photoUrl
+                    : UPLOADS_BASE + (photoUrl.startsWith("/") ? photoUrl.substring(1) : photoUrl);
+            out.add(new PhotoRow(photoUrl, fullUrl));
+        }
+        return out;
     }
 }

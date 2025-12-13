@@ -5,6 +5,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @RestController
 @RequestMapping("/api/analytics")
 public class UsersController {
@@ -36,7 +38,25 @@ public class UsersController {
             return ResponseEntity.ok(res);
         } catch (Exception ex) {
             ex.printStackTrace();
-            return ResponseEntity.status(500).body(java.util.Map.of("error", "Failed to fetch users"));
+            return ResponseEntity.status(500).body(Map.of("error", "Failed to fetch users"));
+        }
+    }
+
+    /**
+     * GET /api/analytics/users/{id}/photos
+     * Returns a JSON object with "photos": [ { "photo_url": "...", "full_url": "https://app.fyndr.live/uploads/..." }, ... ]
+     *
+     * Requires authentication
+     */
+    @GetMapping("/users/{id}/photos")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<?> getUserPhotos(@PathVariable("id") Long id) {
+        try {
+            var photos = usersService.getUserPhotos(id);
+            return ResponseEntity.ok(Map.of("photos", photos));
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            return ResponseEntity.status(500).body(Map.of("error", "Failed to fetch user photos"));
         }
     }
 }
