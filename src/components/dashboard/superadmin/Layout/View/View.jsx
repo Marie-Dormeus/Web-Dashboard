@@ -3,6 +3,7 @@ import React, { useEffect, useState, useMemo, useRef } from "react";
 import styles from "@/css/dashboard/superadmin/View.module.css";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import Photos from "./Photos"; // new photos panel component
 
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080";
 const pageDisplaySize = 100;
@@ -132,6 +133,12 @@ export default function View({ isSidebarCollapsed }) {
 
   // NEW: id of user currently being un-verified (for per-row disable)
   const [unverifyProcessingId, setUnverifyProcessingId] = useState(null);
+
+  // Photos panel state
+  const [photosOpen, setPhotosOpen] = useState(false);
+  const [photosLoading, setPhotosLoading] = useState(false);
+  const [photosData, setPhotosData] = useState([]); // array of { photoUrl, fullUrl }
+  const [photosOwner, setPhotosOwner] = useState(null);
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth <= 768);
@@ -283,6 +290,59 @@ export default function View({ isSidebarCollapsed }) {
     } finally {
       setUnverifyProcessingId(null);
     }
+  };
+
+  // NEW: fetch photos for a user and open the Photos panel
+  const handleSeePhotos = async (user) => {
+    if (!user || !user.id) return;
+    // prevent row navigation; callers should e.stopPropagation()
+    setPhotosLoading(true);
+    setPhotosData([]);
+    setPhotosOwner(user.username || `ID:${user.id}`);
+
+    const ok = await refreshAccessToken();
+    if (!ok) {
+      setPhotosLoading(false);
+      alert("Not authenticated");
+      return;
+    }
+
+    try {
+      const url = `${API_BASE}/api/analytics/users/${encodeURIComponent(String(user.id))}/photos`;
+      const res = await fetchWithAuth(url, { method: "GET" });
+      if (!res.ok) {
+        console.error("Failed to fetch user photos", res.status);
+        setPhotosLoading(false);
+        alert("Failed to load photos for user.");
+        return;
+      }
+      const data = await res.json();
+      // backend returns { photos: [ { photoUrl, fullUrl } ] }
+      let photos = [];
+      if (Array.isArray(data.photos)) {
+        photos = data.photos.map(p => {
+          // ensure fullUrl is present
+          const photoUrl = p.photoUrl ?? p.photo_url ?? p.photoURL ?? null;
+          const fullUrl = p.fullUrl ?? p.full_url ?? null;
+          const builtFull = fullUrl
+            || (photoUrl ? (photoUrl.startsWith("http://") || photoUrl.startsWith("https://") ? photoUrl : UPLOADS_BASE + (photoUrl.startsWith("/") ? photoUrl.substring(1) : photoUrl)) : null);
+          return { photoUrl, fullUrl: builtFull };
+        });
+      }
+      setPhotosData(photos);
+      setPhotosOpen(true);
+    } catch (err) {
+      console.error("Error loading photos", err);
+      alert("Error loading photos");
+    } finally {
+      setPhotosLoading(false);
+    }
+  };
+
+  const closePhotos = () => {
+    setPhotosOpen(false);
+    // keep photosData if you want, but we can clear it
+    setTimeout(() => setPhotosData([]), 380); // after animation
   };
 
   return (
@@ -471,7 +531,7 @@ export default function View({ isSidebarCollapsed }) {
                   <th className={styles.verifiedColumn}>Verified</th>
                   <th className={styles.dateColumn}>Joined</th>
                   <th className={styles.matchesColumn}>Matches</th>
-                  {/* NEW: actions column */}
+                  <th className={styles.actionColumn}>Photo Album</th> {/* new column */}
                   <th className={styles.actionColumn}>Action</th>
                 </tr>
               </thead>
@@ -527,7 +587,22 @@ export default function View({ isSidebarCollapsed }) {
                       </div>
                     </td>
 
-                    {/* NEW: Action cell */}
+                    {/* Photo Album button */}
+                    <td className={styles.actionCell} onClick={(e) => e.stopPropagation()}>
+                      <button
+                        className={styles.actionButton}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSeePhotos(user);
+                        }}
+                        disabled={photosLoading || navLoading}
+                        title="See Photos"
+                      >
+                        {photosLoading ? (photosOwner && photosOwner === (user.username || `ID:${user.id}`) ? "Loading..." : "See Photos") : "See Photos"}
+                      </button>
+                    </td>
+
+                    {/* NEW: Action cell (Un-verify) */}
                     <td className={styles.actionCell} onClick={(e) => e.stopPropagation()}>
                       <button
                         className={styles.actionButton}
@@ -588,6 +663,14 @@ export default function View({ isSidebarCollapsed }) {
           </div>
         )}
       </div>
+
+      {/* Photos sliding panel */}
+      <Photos
+        open={photosOpen}
+        photos={photosData}
+        username={photosOwner}
+        onClose={closePhotos}
+      />
     </div>
   );
 }
