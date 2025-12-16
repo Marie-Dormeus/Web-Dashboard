@@ -2,7 +2,7 @@
 import React from 'react';
 import ClientOnly from '@/context/ClientOnly';
 import AuthGate from '@/context/AuthGate';
-import Users from '@/components/dashboard/assistant/Layout/Search';
+import Users from '@/components/dashboard/superadmin/Layout/Search';
 
 export default function DashboardPage() {
   return (
