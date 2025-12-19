@@ -254,7 +254,7 @@ export default function View({ isSidebarCollapsed }) {
     const q = user.username || user.phone || String(user.id || "");
     try {
       setNavLoading(true);
-      router.push(`/fyndr/search?q=${encodeURIComponent(q)}`);
+      router.push(`/superadmin/search?q=${encodeURIComponent(q)}`);
     } catch (err) {
       console.error("Navigation failed", err);
       setNavLoading(false);
